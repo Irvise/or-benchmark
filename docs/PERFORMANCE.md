@@ -32,9 +32,13 @@ for 0.02 s of simulated time. Measurements:
   simulated time span. Manta sub-steps automatically when Newton does not
   converge, so reducing `nIncr` does not reduce the work; it only moves the
   same physical integration inside fewer outer increments.
-* A debug run (`nIncr = 5`) shows **207 Newton iterations** (≈ 41 per
-  increment) for a single element. Each iteration re-integrates the rate-form
-  law over the (sub-)step. That is ~60 ms per iteration for one 3x3 ODE.
+* Debug runs show **207 Newton iterations** at `nIncr = 5` (≈ 41 per
+  increment, 14 s) and **293 iterations** at `nIncr = 100` (≈ 3 per increment,
+  13.3 s) for a single element. Each iteration re-integrates the rate-form law
+  over the (sub-)step: ≈ 68 ms and ≈ 45 ms per iteration respectively for one
+  3x3 ODE. The law integration therefore costs a fixed amount per unit of
+  *simulated time* (≈ 650 s of CPU per second simulated here), which is what
+  makes the ratio independent of `nIncr`.
 * `defaultTangentOperator` does not help: `ConsistentTangent` 13.58 s,
   `Elastic` 13.44 s, `Secant` 13.76 s. The `RungeKutta` behaviours used here
   already declare an elastic tangent (`@TangentOperator`), so Newton converges
