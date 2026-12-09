@@ -146,19 +146,3 @@ def _post_fields(ps, case, domain):
     if post.get("deformationGradient", False):
         deformation_gradient = _mean_per_cell(ps, domain, "DeformationGradient")
     return stress, deformation_gradient
-
-
-def invariants(stress):
-    """Return (trace, von Mises) arrays for an (n, 6|9) stress array.
-
-    For 6-component (Voigt-like) storage the shear slots are treated as one
-    normal stress each, matching Manta's symmetric tensor storage.
-    """
-    if stress.shape[1] == 9:
-        xx, xy, xz, yx, yy, yz, zx, zy, zz = stress.T
-    else:
-        xx, yy, zz, xy, xz, yz = stress.T
-    trace = xx + yy + zz
-    vm = np.sqrt(0.5 * ((xx - yy) ** 2 + (yy - zz) ** 2 + (zz - xx) ** 2)
-                 + 3 * (xy ** 2 + xz ** 2 + yz ** 2))
-    return trace, vm

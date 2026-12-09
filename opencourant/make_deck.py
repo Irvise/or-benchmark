@@ -216,7 +216,6 @@ def main():
 
     # engine deck: same time span and integration settings as the source
     engine_src = os.path.join(oc["source_dir"], oc["engine"])
-    _, esections = parse_sections(engine_src)
     # Run slightly past the ramp end so that the last animation frame sees the
     # fully loaded state (the FUNCT holds its last value beyond t_end).
     out = ["#RADIOSS ENGINE", "/TITLE", f"{root} manta-equivalent", "/VERS/110",

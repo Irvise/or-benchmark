@@ -60,5 +60,9 @@
       "groups.rad"
     ]
   },
-  "compare": true
+  "compare": true,
+  "manta": {
+    "skip": true,
+    "skip_reason": "Manta's implicit solver cannot solve this tet10 mesh (MUMPS FACTOR_OUTMEMORY / no converged equilibrium); OpenCourant runs it normally."
+  }
 }

@@ -71,6 +71,12 @@ def main():
     for path in paths:
         cfg = json.load(open(path))
         name = cfg["name"]
+        if cfg.get("manta", {}).get("skip"):
+            record = {"name": name, "status": "skipped",
+                      "reason": cfg["manta"].get("skip_reason", "")}
+            print(json.dumps(record), flush=True)
+            results.append(record)
+            continue
         npz = os.path.join(args.results, f"{name}.npz")
         runs = []
         for rep in range(args.reps):
