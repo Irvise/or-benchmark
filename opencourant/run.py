@@ -43,6 +43,7 @@ def run_case(case, results_dir):
     if not oc:
         return {"name": case["name"], "status": "skipped"}
     name = case["name"]
+    t_end = float(case["times"]["tEnd"])
     work = os.path.join(results_dir, "oc", name)
     os.makedirs(work, exist_ok=True)
     if oc.get("equivalent_deck"):
@@ -85,12 +86,49 @@ def run_case(case, results_dir):
 
     anims = sorted(glob.glob(os.path.join(work, root + "A0*")))
     if anims and os.environ.get("ANIM_TO_VTK"):
-        vtk = os.path.join(work, "final.vtk")
-        with open(vtk, "w") as f:
-            subprocess.run([os.environ["ANIM_TO_VTK"], anims[-1]],
-                           stdout=f, stderr=subprocess.DEVNULL)
-        record["vtk"] = vtk
+        vtk, frame_time = select_frame(anims, work, t_end)
+        if vtk:
+            record["vtk"] = vtk
+            record["frame_time"] = frame_time
     return record
+
+
+def vtk_time(path):
+    """Time value written by anim_to_vtk in the FIELD block, or None."""
+    try:
+        lines = open(path, errors="ignore").read().splitlines()
+    except OSError:
+        return None
+    for i, line in enumerate(lines[:20]):
+        if line.split()[:1] == ["TIME"]:
+            for value in lines[i + 1:i + 3]:
+                try:
+                    return float(value.split()[0])
+                except (ValueError, IndexError):
+                    continue
+    return None
+
+
+def select_frame(anims, work, t_end):
+    """Convert the animations and return the VTK whose time is closest to
+    ``t_end`` (the end of the imposed ramp). Returns ``(path, time)``."""
+    best = (None, None, None)      # (distance, path, time)
+    for anim in anims:
+        path = anim + ".vtk"
+        with open(path, "w") as f:
+            subprocess.run([os.environ["ANIM_TO_VTK"], anim],
+                           stdout=f, stderr=subprocess.DEVNULL)
+        t = vtk_time(path)
+        if t is None:
+            continue
+        distance = abs(t - t_end)
+        if best[0] is None or distance < best[0]:
+            best = (distance, path, t)
+    if best[1] is None:
+        return None, None
+    final = os.path.join(work, "final.vtk")
+    shutil.copy(best[1], final)
+    return final, best[2]
 
 
 def main():
@@ -98,6 +136,8 @@ def main():
     ap.add_argument("cases", nargs="*")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--results", default=os.path.join(BENCH_ROOT, "results"))
+    ap.add_argument("--slow", action="store_true",
+                    help="also run cases marked with a slow tier")
     args = ap.parse_args()
 
     paths = args.cases
@@ -110,6 +150,12 @@ def main():
     out = []
     for path in paths:
         case = json.load(open(path))
+        if args.all and case.get("tier") == "slow" and not args.slow:
+            record = {"name": case["name"], "status": "skipped",
+                      "reason": "slow tier (rerun with --slow)"}
+            print(json.dumps(record), flush=True)
+            out.append(record)
+            continue
         record = run_case(case, args.results)
         print(json.dumps(record), flush=True)
         out.append(record)

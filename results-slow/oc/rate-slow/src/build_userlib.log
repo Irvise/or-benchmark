@@ -1,0 +1,34 @@
+ 
+ 
+*********************************************
+** Generating Radioss Dynamic user library **
+**            linux64 gfortran             **
+**                                         **
+*********************************************
+ 
+ 
+adding mfront.a in library
+---------------------------------
+ 
+extracting mfront.a
+ 
+ 
+ Compiling:  lecmuser01.f
+-----------
+ 
+ 
+ 
+Compiling:  luser01.f
+----------
+ 
+ 
+ 
+Creating library:  libraduser_linux64.so
+-----------------
+ 
+ 
+ 
+Done
+----
+ 
+ 

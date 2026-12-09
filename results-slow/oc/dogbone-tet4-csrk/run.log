@@ -1,0 +1,10 @@
+=== [1/4] Building behaviour: CSRK.mfront ===
+  OK
+=== [2/4] Building user library ===
+  OK
+=== [3/4] Running Radioss starter ===
+  OK
+=== [4/4] Running Radioss engine ===
+  OK (normal termination, 1001 cycles)
+=== Done: mfront ===
+ar: creating mfront.a

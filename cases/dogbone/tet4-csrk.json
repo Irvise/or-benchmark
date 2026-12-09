@@ -1,0 +1,64 @@
+{
+  "name": "dogbone-tet4-csrk",
+  "mesh": {
+    "type": "file",
+    "file": "meshes/dogbone_tet4.msh",
+    "format": "gmsh",
+    "domains": [
+      "domain"
+    ],
+    "nodes": [
+      "left_grip",
+      "right_grip"
+    ]
+  },
+  "material": {
+    "library": "manta/materials/lib/libCSRK-generic.so",
+    "behavior": "CSRK",
+    "properties": {
+      "YoungModulus": 205000.0,
+      "PoissonRatio": 0.3
+    }
+  },
+  "constraints": [
+    {
+      "boundary": "left_grip",
+      "component": "UX"
+    },
+    {
+      "boundary": "left_grip",
+      "component": "UY"
+    },
+    {
+      "boundary": "left_grip",
+      "component": "UZ"
+    }
+  ],
+  "loadings": [
+    {
+      "boundary": "right_grip",
+      "component": "UX",
+      "value": 2.0
+    }
+  ],
+  "times": {
+    "tEnd": 0.001,
+    "nIncr": 20
+  },
+  "post": {
+    "field": "Stress"
+  },
+  "opencourant": {
+    "source_dir": "/home/fernando/Build/or_test/tests/dogbone/tet4",
+    "behaviour": "/home/fernando/Build/or_test/behaviours/CSRK.mfront",
+    "starter": "mfront_0000.rad",
+    "engine": "mfront_0001.rad",
+    "extra_files": [
+      "dogbone_tet4.rad",
+      "groups.rad"
+    ]
+  },
+  "note": "Same 10 224-tet4 dogbone as dogbone-tet4, with the explicit RungeKutta Cowper-Symonds law (CSRK).",
+  "compare": true,
+  "tier": "slow"
+}

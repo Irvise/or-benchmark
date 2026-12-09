@@ -1,0 +1,73 @@
+{
+  "name": "rate-fast",
+  "mesh": {
+    "type": "grid",
+    "numberOfElements": [
+      1,
+      1,
+      1
+    ],
+    "lengths": [
+      10,
+      10,
+      10
+    ]
+  },
+  "material": {
+    "library": "manta/materials/lib/libJCRK-generic.so",
+    "behavior": "JCRK",
+    "properties": {
+      "YoungModulus": 205000.0,
+      "PoissonRatio": 0.3
+    }
+  },
+  "constraints": [
+    {
+      "boundary": "bottom",
+      "component": "UX"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UY"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UZ"
+    },
+    {
+      "boundary": "top",
+      "component": "UX"
+    },
+    {
+      "boundary": "top",
+      "component": "UY"
+    }
+  ],
+  "loadings": [
+    {
+      "boundary": "top",
+      "component": "UZ",
+      "value": 0.5
+    }
+  ],
+  "times": {
+    "tEnd": 0.001,
+    "nIncr": 100
+  },
+  "post": {
+    "field": "Stress"
+  },
+  "radioss": {
+    "ismstr": 1
+  },
+  "compare": true,
+  "note": "Fast loading (or_test rates/r0), 5% in 1 ms.",
+  "opencourant": {
+    "source_dir": "/home/fernando/Build/or_test/tests/single-element/rates",
+    "behaviour": "/home/fernando/Build/or_test/behaviours/JCRK.mfront",
+    "starter": "mfront_r0_0000.rad",
+    "engine": "mfront_r0_0001.rad",
+    "equivalent_deck": true,
+    "case_file": "single-element/rate-fast.json"
+  }
+}

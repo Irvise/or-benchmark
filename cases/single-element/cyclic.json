@@ -1,0 +1,90 @@
+{
+  "name": "cyclic",
+  "mesh": {
+    "type": "grid",
+    "numberOfElements": [
+      1,
+      1,
+      1
+    ],
+    "lengths": [
+      10,
+      10,
+      10
+    ]
+  },
+  "material": {
+    "library": "manta/materials/lib/libJCRK-generic.so",
+    "behavior": "JCRK",
+    "properties": {
+      "YoungModulus": 205000.0,
+      "PoissonRatio": 0.3
+    }
+  },
+  "constraints": [
+    {
+      "boundary": "bottom",
+      "component": "UX"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UY"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UZ"
+    },
+    {
+      "boundary": "top",
+      "component": "UX"
+    },
+    {
+      "boundary": "top",
+      "component": "UY"
+    }
+  ],
+  "loadings": [
+    {
+      "boundary": "top",
+      "component": "UZ",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0002,
+          0.5
+        ],
+        [
+          0.0004,
+          0.0
+        ],
+        [
+          0.0006,
+          0.5
+        ]
+      ]
+    }
+  ],
+  "times": {
+    "tEnd": 0.0006,
+    "nIncr": 120
+  },
+  "post": {
+    "field": "Stress"
+  },
+  "radioss": {
+    "ismstr": 1
+  },
+  "compare": true,
+  "note": "Load-unload-reload cycle (or_test single-element/cyclic), kinematically determined uniaxial strain; amplitudes scaled to 5%.",
+  "opencourant": {
+    "source_dir": "/home/fernando/Build/or_test/tests/single-element/cyclic",
+    "behaviour": "/home/fernando/Build/or_test/behaviours/JCRK.mfront",
+    "starter": "mfront_0000.rad",
+    "engine": "mfront_0001.rad",
+    "equivalent_deck": true,
+    "case_file": "single-element/cyclic.json"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "name": "ortho-elastic",
+  "mesh": {
+    "type": "grid",
+    "numberOfElements": [
+      1,
+      1,
+      1
+    ],
+    "lengths": [
+      10,
+      10,
+      10
+    ]
+  },
+  "material": {
+    "library": "manta/materials/lib/libOrthoHooke-generic.so",
+    "behavior": "OrthoHookeOrthoHooke",
+    "properties": {
+      "E1": 70000.0,
+      "E2": 40000.0,
+      "E3": 15000.0,
+      "nu12": 0.25,
+      "nu13": 0.3,
+      "nu23": 0.35,
+      "G12": 30000.0,
+      "G13": 10000.0,
+      "G23": 5000.0
+    },
+    "rotationMatrix": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "constraints": [
+    {
+      "boundary": "bottom",
+      "component": "UX"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UY"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UZ"
+    },
+    {
+      "boundary": "top",
+      "component": "UY"
+    },
+    {
+      "boundary": "top",
+      "component": "UZ"
+    }
+  ],
+  "loadings": [
+    {
+      "boundary": "top",
+      "component": "UX",
+      "value": 0.2
+    }
+  ],
+  "times": {
+    "tEnd": 0.02,
+    "nIncr": 20
+  },
+  "post": {
+    "field": "Stress"
+  },
+  "radioss": {
+    "ismstr": 1
+  },
+  "compare": true,
+  "note": "Orthotropic elasticity (or_test single-element/ortho, /PROP/TYPE6 material frame = identity), 2% shear.",
+  "opencourant": {
+    "source_dir": "/home/fernando/Build/or_test/tests/single-element/ortho",
+    "behaviour": "/home/fernando/Build/or_test/behaviours/OrthoHooke.mfront",
+    "starter": "mfront_ortho_0000.rad",
+    "engine": "mfront_ortho_0001.rad",
+    "equivalent_deck": true,
+    "case_file": "single-element/ortho-elastic.json"
+  }
+}

@@ -17,7 +17,9 @@ A benchmark case is a JSON document (see ``cases/``)::
       "post": {"field": "Stress"}
     }
 
-All loadings ramp linearly from 0 at t=0 to ``value`` at ``tEnd``.
+A loading is either a single ramp from 0 at t=0 to ``value`` at ``tEnd``, or
+an explicit piecewise-linear curve ``points: [[t, value], ...]`` (used for
+cyclic loadings).
 
 IMPORTANT: Manta must not build more than one ``PhysicalSystem`` per
 interpreter process (doing so corrupts the heap and crashes at shutdown), so
@@ -49,6 +51,22 @@ def _resolve_paths(case):
     mesh = case["mesh"]
     if mesh.get("type") == "file" and not os.path.isabs(mesh["file"]):
         mesh["file"] = os.path.join(BENCH_ROOT, mesh["file"])
+
+
+def loading_curve(load, t_end):
+    """Return the (times, values) of a loading's piecewise-linear curve."""
+    if "points" in load:
+        points = load["points"]
+        if not points:
+            raise ValueError("empty loading curve")
+        ts = [float(p[0]) for p in points]
+        vs = [float(p[1]) for p in points]
+        if any(b <= a for a, b in zip(ts, ts[1:])):
+            raise ValueError(f"loading times must increase: {ts}")
+        if abs(ts[0]) > 1e-12:
+            raise ValueError(f"loading curve must start at t=0: {ts[0]}")
+        return ts, vs
+    return [0.0, t_end], [0.0, float(load["value"])]
 
 
 def domain_name(case):
@@ -115,8 +133,10 @@ def run_case(case):
 
     t_end = case["times"]["tEnd"]
     for i, l in enumerate(case.get("loadings", [])):
-        value = l["value"]
-        ps.addLoadingEvolution(f"load_{i}", lambda t, v=value: v * t / t_end)
+        times, values = loading_curve(l, t_end)
+        ps.addLoadingEvolution(
+            f"load_{i}",
+            lambda t, ts=times, vs=values: float(np.interp(t, ts, vs)))
 
     t0 = time.perf_counter()
     ps.initialize()

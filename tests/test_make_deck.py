@@ -115,7 +115,10 @@ class MakeDeckTest(unittest.TestCase):
         self.assertAlmostEqual(float(rows[2][0]), 0.011)
         self.assertAlmostEqual(float(rows[1][1]), 0.2)
         self.assertAlmostEqual(float(rows[2][1]), 0.2)   # flat after t_end
-        self.assertIn("0.010500", engine)                # 1.05 * t_end
+        # run one animation interval past t_end so a frame at t_end exists;
+        # the runner selects that frame (not the last one)
+        run_line = engine.split("/RUN/root/1")[1].splitlines()[1].strip()
+        self.assertAlmostEqual(float(run_line), 1.05 * 0.01)
 
     def test_boundary_conditions_and_driver(self):
         starter, _ = self.generate(make_case())
@@ -140,6 +143,35 @@ class MakeDeckTest(unittest.TestCase):
         # "top" selectors must have been used
         self.assertIn("bc_bottom", starter)
         self.assertIn("load_top_UX", starter)
+
+    def test_piecewise_ramp_is_reproduced(self):
+        case = make_case(t_end=6e-4)
+        case["loadings"] = [{"boundary": "top", "component": "UZ",
+                             "points": [[0.0, 0.0], [2e-4, 0.5],
+                                        [4e-4, 0.0], [6e-4, 0.5]]}]
+        starter, _ = self.generate(case)
+        funct = starter.split("/FUNCT/1")[1].split("/GRNOD")[0]
+        rows = [l.split() for l in funct.splitlines()
+                if l.strip() and l.strip()[0].isdigit()]
+        self.assertEqual(len(rows), 5)              # 4 points + flat tail
+        self.assertAlmostEqual(float(rows[1][0]), 2e-4)
+        self.assertAlmostEqual(float(rows[1][1]), 0.5)
+        self.assertAlmostEqual(float(rows[2][1]), 0.0)
+        self.assertAlmostEqual(float(rows[3][1]), 0.5)
+        self.assertAlmostEqual(float(rows[4][0]), 1.1 * 6e-4)
+        self.assertAlmostEqual(float(rows[4][1]), 0.5)
+
+    def test_non_solid_property_card_is_copied(self):
+        self.write("test_0000.rad", SOURCE_STARTER.replace(
+            "/PROP/SOLID/1\nprop",
+            "/PROP/TYPE6/1\northo_frame\n#   Isolid    Ismstr\n"
+            "         0         1                   0                   0"
+            "                   0\n                   0                   0"
+            "                   0\n                   1                   0"
+            "                   0         0         0         1"))
+        starter, _ = self.generate(make_case())
+        self.assertIn("/PROP/TYPE6/1", starter)
+        self.assertIn("ortho_frame", starter)
 
     def test_unsupported_element_section_is_rejected(self):
         self.write("test_0000.rad", SOURCE_STARTER.replace(

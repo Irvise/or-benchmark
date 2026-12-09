@@ -1,0 +1,18 @@
+[
+  {
+    "name": "dogbone-tet4-csrk",
+    "status": "ok",
+    "wall": 4.201,
+    "engine": 0.98,
+    "vtk": "results-slow/oc/dogbone-tet4-csrk/final.vtk",
+    "frame_time": 0.001
+  },
+  {
+    "name": "rate-slow",
+    "status": "ok",
+    "wall": 20.822,
+    "engine": 17.64,
+    "vtk": "results-slow/oc/rate-slow/final.vtk",
+    "frame_time": 0.2
+  }
+]

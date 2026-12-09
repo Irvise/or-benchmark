@@ -111,6 +111,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=3)
     ap.add_argument("--results", default=os.path.join(HERE, "results"))
+    ap.add_argument("--slow", action="store_true",
+                    help="also run cases marked with a slow tier")
     ap.add_argument("--summary-only", action="store_true",
                     help="recompute summary.json and the table from existing results")
     args = ap.parse_args()
@@ -119,9 +121,10 @@ def main():
     os.makedirs(args.results, exist_ok=True)
 
     if not args.summary_only:
+        extra = ["--slow"] if args.slow else []
         run([py, "manta/run.py", "--all", "--reps", str(args.reps),
-             "--results", args.results], env)
-        run([py, "opencourant/run.py", "--all", "--results", args.results], env)
+             "--results", args.results, *extra], env)
+        run([py, "opencourant/run.py", "--all", "--results", args.results, *extra], env)
 
     print_table(build_summary(args.results), args.results)
 

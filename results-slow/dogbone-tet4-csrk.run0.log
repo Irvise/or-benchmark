@@ -1,0 +1,925 @@
+Running simulation on 1 MPI processes
+Computing time sequence from 0 to 5e-05
+Computing next state from time 0 to 5e-05
+The coupling scheme did not converge for the time step from 0.000000 to 0.000025 in time sequence from 0.000000 to 0.000050
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000000 to 0.000025 in time sequence from 0.000000 to 0.000050
+Computing next state from time 0 to 2.5e-05
+Computing time step from 0.000025 to 0.000050 in time sequence from 0.000000 to 0.000050
+Computing next state from time 2.5e-05 to 5e-05
+The coupling scheme did not converge for the time step from 0.000025 to 0.000038 in time sequence from 0.000000 to 0.000050
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000025 to 0.000038 in time sequence from 0.000000 to 0.000050
+Computing next state from time 2.5e-05 to 3.75e-05
+The coupling scheme did not converge for the time step from 0.000025 to 0.000031 in time sequence from 0.000000 to 0.000050
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000025 to 0.000031 in time sequence from 0.000000 to 0.000050
+Computing next state from time 2.5e-05 to 3.125e-05
+Computing time step from 0.000031 to 0.000038 in time sequence from 0.000000 to 0.000050
+Computing next state from time 3.125e-05 to 3.75e-05
+Computing time step from 0.000038 to 0.000044 in time sequence from 0.000000 to 0.000050
+Computing next state from time 3.75e-05 to 4.4375e-05
+The coupling scheme did not converge for the time step from 0.000038 to 0.000041 in time sequence from 0.000000 to 0.000050
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000038 to 0.000041 in time sequence from 0.000000 to 0.000050
+Computing next state from time 3.75e-05 to 4.09375e-05
+Computing time step from 0.000041 to 0.000044 in time sequence from 0.000000 to 0.000050
+Computing next state from time 4.09375e-05 to 4.39583e-05
+Computing time step from 0.000044 to 0.000047 in time sequence from 0.000000 to 0.000050
+Computing next state from time 4.39583e-05 to 4.72813e-05
+Computing time step from 0.000047 to 0.000050 in time sequence from 0.000000 to 0.000050
+Computing next state from time 4.72813e-05 to 5e-05
+Computing time sequence from 5e-05 to 0.0001
+Computing next state from time 5e-05 to 0.0001
+The coupling scheme did not converge for the time step from 0.000050 to 0.000075 in time sequence from 0.000050 to 0.000100
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** DivergenceException
+Computing time step from 0.000050 to 0.000075 in time sequence from 0.000050 to 0.000100
+Computing next state from time 5e-05 to 7.5e-05
+The coupling scheme did not converge for the time step from 0.000050 to 0.000063 in time sequence from 0.000050 to 0.000100
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000050 to 0.000063 in time sequence from 0.000050 to 0.000100
+Computing next state from time 5e-05 to 6.25e-05
+The coupling scheme did not converge for the time step from 0.000050 to 0.000056 in time sequence from 0.000050 to 0.000100
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000050 to 0.000056 in time sequence from 0.000050 to 0.000100
+Computing next state from time 5e-05 to 5.625e-05
+The coupling scheme did not converge for the time step from 0.000050 to 0.000053 in time sequence from 0.000050 to 0.000100
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000050 to 0.000053 in time sequence from 0.000050 to 0.000100
+Computing next state from time 5e-05 to 5.3125e-05
+Computing time step from 0.000053 to 0.000056 in time sequence from 0.000050 to 0.000100
+Computing next state from time 5.3125e-05 to 5.64732e-05
+Computing time step from 0.000056 to 0.000060 in time sequence from 0.000050 to 0.000100
+Computing next state from time 5.64732e-05 to 6.01563e-05
+Computing time step from 0.000060 to 0.000064 in time sequence from 0.000050 to 0.000100
+Computing next state from time 6.01563e-05 to 6.42076e-05
+Computing time step from 0.000064 to 0.000069 in time sequence from 0.000050 to 0.000100
+Computing next state from time 6.42076e-05 to 6.86816e-05
+The coupling scheme did not converge for the time step from 0.000064 to 0.000066 in time sequence from 0.000050 to 0.000100
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000064 to 0.000066 in time sequence from 0.000050 to 0.000100
+Computing next state from time 6.42076e-05 to 6.64446e-05
+Computing time step from 0.000066 to 0.000069 in time sequence from 0.000050 to 0.000100
+Computing next state from time 6.64446e-05 to 6.88414e-05
+Computing time step from 0.000069 to 0.000071 in time sequence from 0.000050 to 0.000100
+Computing next state from time 6.88414e-05 to 7.14779e-05
+Computing time step from 0.000071 to 0.000074 in time sequence from 0.000050 to 0.000100
+Computing next state from time 7.14779e-05 to 7.43781e-05
+Computing time step from 0.000074 to 0.000078 in time sequence from 0.000050 to 0.000100
+Computing next state from time 7.43781e-05 to 7.75808e-05
+Computing time step from 0.000078 to 0.000081 in time sequence from 0.000050 to 0.000100
+Computing next state from time 7.75808e-05 to 8.07836e-05
+Computing time step from 0.000081 to 0.000084 in time sequence from 0.000050 to 0.000100
+Computing next state from time 8.07836e-05 to 8.39863e-05
+Computing time step from 0.000084 to 0.000087 in time sequence from 0.000050 to 0.000100
+Computing next state from time 8.39863e-05 to 8.7189e-05
+Computing time step from 0.000087 to 0.000090 in time sequence from 0.000050 to 0.000100
+Computing next state from time 8.7189e-05 to 9.03918e-05
+Computing time step from 0.000090 to 0.000094 in time sequence from 0.000050 to 0.000100
+Computing next state from time 9.03918e-05 to 9.35945e-05
+Computing time step from 0.000094 to 0.000097 in time sequence from 0.000050 to 0.000100
+Computing next state from time 9.35945e-05 to 9.71175e-05
+Computing time step from 0.000097 to 0.000100 in time sequence from 0.000050 to 0.000100
+Computing next state from time 9.71175e-05 to 0.0001
+Computing time sequence from 0.0001 to 0.00015
+Computing next state from time 0.0001 to 0.00015
+The coupling scheme did not converge for the time step from 0.000100 to 0.000125 in time sequence from 0.000100 to 0.000150
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** DivergenceException
+Computing time step from 0.000100 to 0.000125 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.0001 to 0.000125
+The coupling scheme did not converge for the time step from 0.000100 to 0.000112 in time sequence from 0.000100 to 0.000150
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000100 to 0.000112 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.0001 to 0.0001125
+The coupling scheme did not converge for the time step from 0.000100 to 0.000106 in time sequence from 0.000100 to 0.000150
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000100 to 0.000106 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.0001 to 0.00010625
+The coupling scheme did not converge for the time step from 0.000100 to 0.000103 in time sequence from 0.000100 to 0.000150
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000100 to 0.000103 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.0001 to 0.000103125
+Computing time step from 0.000103 to 0.000106 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000103125 to 0.000106473
+Computing time step from 0.000106 to 0.000110 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000106473 to 0.000110156
+Computing time step from 0.000110 to 0.000114 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000110156 to 0.000114208
+Computing time step from 0.000114 to 0.000119 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000114208 to 0.000118682
+The coupling scheme did not converge for the time step from 0.000114 to 0.000116 in time sequence from 0.000100 to 0.000150
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000114 to 0.000116 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000114208 to 0.000116445
+Computing time step from 0.000116 to 0.000119 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000116445 to 0.000118841
+Computing time step from 0.000119 to 0.000121 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000118841 to 0.000121478
+Computing time step from 0.000121 to 0.000124 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000121478 to 0.000124378
+Computing time step from 0.000124 to 0.000128 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000124378 to 0.000127581
+Computing time step from 0.000128 to 0.000131 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000127581 to 0.000130784
+Computing time step from 0.000131 to 0.000134 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000130784 to 0.000133986
+Computing time step from 0.000134 to 0.000137 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000133986 to 0.000137189
+Computing time step from 0.000137 to 0.000140 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000137189 to 0.000140392
+Computing time step from 0.000140 to 0.000144 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000140392 to 0.000143595
+Computing time step from 0.000144 to 0.000147 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000143595 to 0.000147118
+Computing time step from 0.000147 to 0.000150 in time sequence from 0.000100 to 0.000150
+Computing next state from time 0.000147118 to 0.00015
+Computing time sequence from 0.00015 to 0.0002
+Computing next state from time 0.00015 to 0.0002
+The coupling scheme did not converge for the time step from 0.000150 to 0.000175 in time sequence from 0.000150 to 0.000200
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000150 to 0.000175 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.00015 to 0.000175
+The coupling scheme did not converge for the time step from 0.000150 to 0.000163 in time sequence from 0.000150 to 0.000200
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000150 to 0.000163 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.00015 to 0.0001625
+The coupling scheme did not converge for the time step from 0.000150 to 0.000156 in time sequence from 0.000150 to 0.000200
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000150 to 0.000156 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.00015 to 0.00015625
+The coupling scheme did not converge for the time step from 0.000150 to 0.000153 in time sequence from 0.000150 to 0.000200
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000150 to 0.000153 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.00015 to 0.000153125
+Computing time step from 0.000153 to 0.000156 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.000153125 to 0.000156473
+Computing time step from 0.000156 to 0.000160 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.000156473 to 0.000160156
+Computing time step from 0.000160 to 0.000164 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.000160156 to 0.000164208
+Computing time step from 0.000164 to 0.000169 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.000164208 to 0.000168682
+Computing time step from 0.000169 to 0.000173 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.000168682 to 0.000173156
+Computing time step from 0.000173 to 0.000178 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.000173156 to 0.00017763
+Computing time step from 0.000178 to 0.000182 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.00017763 to 0.000182104
+Computing time step from 0.000182 to 0.000187 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.000182104 to 0.000186578
+Computing time step from 0.000187 to 0.000191 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.000186578 to 0.000191052
+Computing time step from 0.000191 to 0.000196 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.000191052 to 0.000195973
+The coupling scheme did not converge for the time step from 0.000191 to 0.000194 in time sequence from 0.000150 to 0.000200
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000191 to 0.000194 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.000191052 to 0.000193513
+Computing time step from 0.000194 to 0.000196 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.000193513 to 0.000195675
+Computing time step from 0.000196 to 0.000198 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.000195675 to 0.000198054
+Computing time step from 0.000198 to 0.000200 in time sequence from 0.000150 to 0.000200
+Computing next state from time 0.000198054 to 0.0002
+Computing time sequence from 0.0002 to 0.00025
+Computing next state from time 0.0002 to 0.00025
+The coupling scheme did not converge for the time step from 0.000200 to 0.000225 in time sequence from 0.000200 to 0.000250
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000200 to 0.000225 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.0002 to 0.000225
+The coupling scheme did not converge for the time step from 0.000200 to 0.000213 in time sequence from 0.000200 to 0.000250
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000200 to 0.000213 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.0002 to 0.0002125
+The coupling scheme did not converge for the time step from 0.000200 to 0.000206 in time sequence from 0.000200 to 0.000250
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000200 to 0.000206 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.0002 to 0.00020625
+The coupling scheme did not converge for the time step from 0.000200 to 0.000203 in time sequence from 0.000200 to 0.000250
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000200 to 0.000203 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.0002 to 0.000203125
+Computing time step from 0.000203 to 0.000206 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.000203125 to 0.000206473
+Computing time step from 0.000206 to 0.000210 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.000206473 to 0.000210156
+Computing time step from 0.000210 to 0.000214 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.000210156 to 0.000214208
+Computing time step from 0.000214 to 0.000219 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.000214208 to 0.000218682
+Computing time step from 0.000219 to 0.000223 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.000218682 to 0.000223156
+Computing time step from 0.000223 to 0.000228 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.000223156 to 0.00022763
+Computing time step from 0.000228 to 0.000232 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.00022763 to 0.000232104
+Computing time step from 0.000232 to 0.000237 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.000232104 to 0.000236578
+Computing time step from 0.000237 to 0.000241 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.000236578 to 0.000241052
+Computing time step from 0.000241 to 0.000246 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.000241052 to 0.000245973
+The coupling scheme did not converge for the time step from 0.000241 to 0.000244 in time sequence from 0.000200 to 0.000250
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000241 to 0.000244 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.000241052 to 0.000243513
+Computing time step from 0.000244 to 0.000246 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.000243513 to 0.000245675
+Computing time step from 0.000246 to 0.000248 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.000245675 to 0.000248054
+Computing time step from 0.000248 to 0.000250 in time sequence from 0.000200 to 0.000250
+Computing next state from time 0.000248054 to 0.00025
+Computing time sequence from 0.00025 to 0.0003
+Computing next state from time 0.00025 to 0.0003
+The coupling scheme did not converge for the time step from 0.000250 to 0.000275 in time sequence from 0.000250 to 0.000300
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000250 to 0.000275 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.00025 to 0.000275
+The coupling scheme did not converge for the time step from 0.000250 to 0.000263 in time sequence from 0.000250 to 0.000300
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000250 to 0.000263 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.00025 to 0.0002625
+The coupling scheme did not converge for the time step from 0.000250 to 0.000256 in time sequence from 0.000250 to 0.000300
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000250 to 0.000256 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.00025 to 0.00025625
+The coupling scheme did not converge for the time step from 0.000250 to 0.000253 in time sequence from 0.000250 to 0.000300
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000250 to 0.000253 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.00025 to 0.000253125
+Computing time step from 0.000253 to 0.000256 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.000253125 to 0.000256473
+Computing time step from 0.000256 to 0.000260 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.000256473 to 0.000260156
+Computing time step from 0.000260 to 0.000264 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.000260156 to 0.000264208
+Computing time step from 0.000264 to 0.000269 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.000264208 to 0.000268682
+Computing time step from 0.000269 to 0.000273 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.000268682 to 0.000273156
+Computing time step from 0.000273 to 0.000278 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.000273156 to 0.00027763
+Computing time step from 0.000278 to 0.000282 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.00027763 to 0.000282104
+Computing time step from 0.000282 to 0.000287 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.000282104 to 0.000286578
+Computing time step from 0.000287 to 0.000291 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.000286578 to 0.000291052
+Computing time step from 0.000291 to 0.000296 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.000291052 to 0.000295973
+The coupling scheme did not converge for the time step from 0.000291 to 0.000294 in time sequence from 0.000250 to 0.000300
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000291 to 0.000294 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.000291052 to 0.000293513
+Computing time step from 0.000294 to 0.000296 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.000293513 to 0.000295675
+Computing time step from 0.000296 to 0.000298 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.000295675 to 0.000298054
+Computing time step from 0.000298 to 0.000300 in time sequence from 0.000250 to 0.000300
+Computing next state from time 0.000298054 to 0.0003
+Computing time sequence from 0.0003 to 0.00035
+Computing next state from time 0.0003 to 0.00035
+The coupling scheme did not converge for the time step from 0.000300 to 0.000325 in time sequence from 0.000300 to 0.000350
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000300 to 0.000325 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.0003 to 0.000325
+The coupling scheme did not converge for the time step from 0.000300 to 0.000313 in time sequence from 0.000300 to 0.000350
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000300 to 0.000313 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.0003 to 0.0003125
+The coupling scheme did not converge for the time step from 0.000300 to 0.000306 in time sequence from 0.000300 to 0.000350
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000300 to 0.000306 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.0003 to 0.00030625
+The coupling scheme did not converge for the time step from 0.000300 to 0.000303 in time sequence from 0.000300 to 0.000350
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000300 to 0.000303 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.0003 to 0.000303125
+Computing time step from 0.000303 to 0.000306 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.000303125 to 0.000306473
+Computing time step from 0.000306 to 0.000310 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.000306473 to 0.000310156
+Computing time step from 0.000310 to 0.000314 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.000310156 to 0.000314208
+Computing time step from 0.000314 to 0.000319 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.000314208 to 0.000318682
+Computing time step from 0.000319 to 0.000323 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.000318682 to 0.000323156
+Computing time step from 0.000323 to 0.000328 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.000323156 to 0.00032763
+Computing time step from 0.000328 to 0.000332 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.00032763 to 0.000332104
+Computing time step from 0.000332 to 0.000337 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.000332104 to 0.000336578
+Computing time step from 0.000337 to 0.000341 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.000336578 to 0.000341052
+Computing time step from 0.000341 to 0.000346 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.000341052 to 0.000345973
+Computing time step from 0.000346 to 0.000350 in time sequence from 0.000300 to 0.000350
+Computing next state from time 0.000345973 to 0.00035
+Computing time sequence from 0.00035 to 0.0004
+Computing next state from time 0.00035 to 0.0004
+The coupling scheme did not converge for the time step from 0.000350 to 0.000375 in time sequence from 0.000350 to 0.000400
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000350 to 0.000375 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.00035 to 0.000375
+The coupling scheme did not converge for the time step from 0.000350 to 0.000362 in time sequence from 0.000350 to 0.000400
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000350 to 0.000362 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.00035 to 0.0003625
+The coupling scheme did not converge for the time step from 0.000350 to 0.000356 in time sequence from 0.000350 to 0.000400
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000350 to 0.000356 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.00035 to 0.00035625
+The coupling scheme did not converge for the time step from 0.000350 to 0.000353 in time sequence from 0.000350 to 0.000400
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000350 to 0.000353 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.00035 to 0.000353125
+Computing time step from 0.000353 to 0.000356 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.000353125 to 0.000356473
+Computing time step from 0.000356 to 0.000360 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.000356473 to 0.000360156
+Computing time step from 0.000360 to 0.000364 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.000360156 to 0.000364208
+Computing time step from 0.000364 to 0.000369 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.000364208 to 0.000368682
+Computing time step from 0.000369 to 0.000373 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.000368682 to 0.000373156
+Computing time step from 0.000373 to 0.000378 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.000373156 to 0.00037763
+Computing time step from 0.000378 to 0.000382 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.00037763 to 0.000382104
+Computing time step from 0.000382 to 0.000387 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.000382104 to 0.000386578
+Computing time step from 0.000387 to 0.000391 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.000386578 to 0.000391052
+Computing time step from 0.000391 to 0.000396 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.000391052 to 0.000395973
+Computing time step from 0.000396 to 0.000400 in time sequence from 0.000350 to 0.000400
+Computing next state from time 0.000395973 to 0.0004
+Computing time sequence from 0.0004 to 0.00045
+Computing next state from time 0.0004 to 0.00045
+The coupling scheme did not converge for the time step from 0.000400 to 0.000425 in time sequence from 0.000400 to 0.000450
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000400 to 0.000425 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.0004 to 0.000425
+The coupling scheme did not converge for the time step from 0.000400 to 0.000412 in time sequence from 0.000400 to 0.000450
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000400 to 0.000412 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.0004 to 0.0004125
+The coupling scheme did not converge for the time step from 0.000400 to 0.000406 in time sequence from 0.000400 to 0.000450
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000400 to 0.000406 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.0004 to 0.00040625
+The coupling scheme did not converge for the time step from 0.000400 to 0.000403 in time sequence from 0.000400 to 0.000450
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000400 to 0.000403 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.0004 to 0.000403125
+Computing time step from 0.000403 to 0.000406 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.000403125 to 0.000406473
+Computing time step from 0.000406 to 0.000410 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.000406473 to 0.000410156
+Computing time step from 0.000410 to 0.000414 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.000410156 to 0.000414208
+Computing time step from 0.000414 to 0.000419 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.000414208 to 0.000418682
+Computing time step from 0.000419 to 0.000423 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.000418682 to 0.000423156
+Computing time step from 0.000423 to 0.000428 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.000423156 to 0.00042763
+Computing time step from 0.000428 to 0.000432 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.00042763 to 0.000432104
+Computing time step from 0.000432 to 0.000437 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.000432104 to 0.000436578
+Computing time step from 0.000437 to 0.000441 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.000436578 to 0.000441052
+Computing time step from 0.000441 to 0.000446 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.000441052 to 0.000445973
+Computing time step from 0.000446 to 0.000450 in time sequence from 0.000400 to 0.000450
+Computing next state from time 0.000445973 to 0.00045
+Computing time sequence from 0.00045 to 0.0005
+Computing next state from time 0.00045 to 0.0005
+The coupling scheme did not converge for the time step from 0.000450 to 0.000475 in time sequence from 0.000450 to 0.000500
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000450 to 0.000475 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.00045 to 0.000475
+The coupling scheme did not converge for the time step from 0.000450 to 0.000463 in time sequence from 0.000450 to 0.000500
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000450 to 0.000463 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.00045 to 0.0004625
+The coupling scheme did not converge for the time step from 0.000450 to 0.000456 in time sequence from 0.000450 to 0.000500
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000450 to 0.000456 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.00045 to 0.00045625
+The coupling scheme did not converge for the time step from 0.000450 to 0.000453 in time sequence from 0.000450 to 0.000500
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000450 to 0.000453 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.00045 to 0.000453125
+Computing time step from 0.000453 to 0.000456 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.000453125 to 0.000456473
+Computing time step from 0.000456 to 0.000460 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.000456473 to 0.000460156
+Computing time step from 0.000460 to 0.000464 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.000460156 to 0.000464208
+Computing time step from 0.000464 to 0.000469 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.000464208 to 0.000468682
+Computing time step from 0.000469 to 0.000473 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.000468682 to 0.000473156
+Computing time step from 0.000473 to 0.000478 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.000473156 to 0.00047763
+Computing time step from 0.000478 to 0.000482 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.00047763 to 0.000482104
+Computing time step from 0.000482 to 0.000487 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.000482104 to 0.000486578
+Computing time step from 0.000487 to 0.000491 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.000486578 to 0.000491052
+Computing time step from 0.000491 to 0.000496 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.000491052 to 0.000495973
+Computing time step from 0.000496 to 0.000500 in time sequence from 0.000450 to 0.000500
+Computing next state from time 0.000495973 to 0.0005
+Computing time sequence from 0.0005 to 0.00055
+Computing next state from time 0.0005 to 0.00055
+The coupling scheme did not converge for the time step from 0.000500 to 0.000525 in time sequence from 0.000500 to 0.000550
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000500 to 0.000525 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.0005 to 0.000525
+The coupling scheme did not converge for the time step from 0.000500 to 0.000512 in time sequence from 0.000500 to 0.000550
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000500 to 0.000512 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.0005 to 0.0005125
+The coupling scheme did not converge for the time step from 0.000500 to 0.000506 in time sequence from 0.000500 to 0.000550
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000500 to 0.000506 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.0005 to 0.00050625
+The coupling scheme did not converge for the time step from 0.000500 to 0.000503 in time sequence from 0.000500 to 0.000550
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000500 to 0.000503 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.0005 to 0.000503125
+Computing time step from 0.000503 to 0.000506 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.000503125 to 0.000506473
+Computing time step from 0.000506 to 0.000510 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.000506473 to 0.000510156
+Computing time step from 0.000510 to 0.000514 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.000510156 to 0.000514208
+Computing time step from 0.000514 to 0.000519 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.000514208 to 0.000518682
+Computing time step from 0.000519 to 0.000523 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.000518682 to 0.000523156
+Computing time step from 0.000523 to 0.000528 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.000523156 to 0.00052763
+Computing time step from 0.000528 to 0.000532 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.00052763 to 0.000532104
+Computing time step from 0.000532 to 0.000537 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.000532104 to 0.000536578
+Computing time step from 0.000537 to 0.000541 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.000536578 to 0.000541052
+Computing time step from 0.000541 to 0.000546 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.000541052 to 0.000545973
+Computing time step from 0.000546 to 0.000550 in time sequence from 0.000500 to 0.000550
+Computing next state from time 0.000545973 to 0.00055
+Computing time sequence from 0.00055 to 0.0006
+Computing next state from time 0.00055 to 0.0006
+The coupling scheme did not converge for the time step from 0.000550 to 0.000575 in time sequence from 0.000550 to 0.000600
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000550 to 0.000575 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.00055 to 0.000575
+The coupling scheme did not converge for the time step from 0.000550 to 0.000562 in time sequence from 0.000550 to 0.000600
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000550 to 0.000562 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.00055 to 0.0005625
+The coupling scheme did not converge for the time step from 0.000550 to 0.000556 in time sequence from 0.000550 to 0.000600
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000550 to 0.000556 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.00055 to 0.00055625
+The coupling scheme did not converge for the time step from 0.000550 to 0.000553 in time sequence from 0.000550 to 0.000600
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000550 to 0.000553 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.00055 to 0.000553125
+Computing time step from 0.000553 to 0.000556 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.000553125 to 0.000556473
+Computing time step from 0.000556 to 0.000560 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.000556473 to 0.000560156
+Computing time step from 0.000560 to 0.000564 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.000560156 to 0.000564208
+Computing time step from 0.000564 to 0.000569 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.000564208 to 0.000568682
+Computing time step from 0.000569 to 0.000573 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.000568682 to 0.000573156
+Computing time step from 0.000573 to 0.000578 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.000573156 to 0.00057763
+Computing time step from 0.000578 to 0.000582 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.00057763 to 0.000582104
+Computing time step from 0.000582 to 0.000587 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.000582104 to 0.000586578
+Computing time step from 0.000587 to 0.000591 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.000586578 to 0.000591052
+Computing time step from 0.000591 to 0.000596 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.000591052 to 0.000595973
+Computing time step from 0.000596 to 0.000600 in time sequence from 0.000550 to 0.000600
+Computing next state from time 0.000595973 to 0.0006
+Computing time sequence from 0.0006 to 0.00065
+Computing next state from time 0.0006 to 0.00065
+The coupling scheme did not converge for the time step from 0.000600 to 0.000625 in time sequence from 0.000600 to 0.000650
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000600 to 0.000625 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.0006 to 0.000625
+The coupling scheme did not converge for the time step from 0.000600 to 0.000613 in time sequence from 0.000600 to 0.000650
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000600 to 0.000613 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.0006 to 0.0006125
+The coupling scheme did not converge for the time step from 0.000600 to 0.000606 in time sequence from 0.000600 to 0.000650
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000600 to 0.000606 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.0006 to 0.00060625
+The coupling scheme did not converge for the time step from 0.000600 to 0.000603 in time sequence from 0.000600 to 0.000650
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000600 to 0.000603 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.0006 to 0.000603125
+Computing time step from 0.000603 to 0.000606 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.000603125 to 0.000606473
+Computing time step from 0.000606 to 0.000610 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.000606473 to 0.000610156
+Computing time step from 0.000610 to 0.000614 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.000610156 to 0.000614208
+Computing time step from 0.000614 to 0.000619 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.000614208 to 0.000618682
+Computing time step from 0.000619 to 0.000623 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.000618682 to 0.000623156
+Computing time step from 0.000623 to 0.000628 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.000623156 to 0.00062763
+Computing time step from 0.000628 to 0.000632 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.00062763 to 0.000632104
+Computing time step from 0.000632 to 0.000637 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.000632104 to 0.000636578
+Computing time step from 0.000637 to 0.000641 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.000636578 to 0.000641052
+Computing time step from 0.000641 to 0.000646 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.000641052 to 0.000645973
+Computing time step from 0.000646 to 0.000650 in time sequence from 0.000600 to 0.000650
+Computing next state from time 0.000645973 to 0.00065
+Computing time sequence from 0.00065 to 0.0007
+Computing next state from time 0.00065 to 0.0007
+The coupling scheme did not converge for the time step from 0.000650 to 0.000675 in time sequence from 0.000650 to 0.000700
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000650 to 0.000675 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.00065 to 0.000675
+The coupling scheme did not converge for the time step from 0.000650 to 0.000663 in time sequence from 0.000650 to 0.000700
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000650 to 0.000663 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.00065 to 0.0006625
+The coupling scheme did not converge for the time step from 0.000650 to 0.000656 in time sequence from 0.000650 to 0.000700
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000650 to 0.000656 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.00065 to 0.00065625
+The coupling scheme did not converge for the time step from 0.000650 to 0.000653 in time sequence from 0.000650 to 0.000700
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000650 to 0.000653 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.00065 to 0.000653125
+Computing time step from 0.000653 to 0.000656 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.000653125 to 0.000656473
+Computing time step from 0.000656 to 0.000660 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.000656473 to 0.000660156
+Computing time step from 0.000660 to 0.000664 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.000660156 to 0.000664208
+Computing time step from 0.000664 to 0.000669 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.000664208 to 0.000668682
+Computing time step from 0.000669 to 0.000673 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.000668682 to 0.000673156
+Computing time step from 0.000673 to 0.000678 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.000673156 to 0.00067763
+Computing time step from 0.000678 to 0.000682 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.00067763 to 0.000682104
+Computing time step from 0.000682 to 0.000687 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.000682104 to 0.000686578
+Computing time step from 0.000687 to 0.000691 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.000686578 to 0.000691052
+Computing time step from 0.000691 to 0.000696 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.000691052 to 0.000695973
+Computing time step from 0.000696 to 0.000700 in time sequence from 0.000650 to 0.000700
+Computing next state from time 0.000695973 to 0.0007
+Computing time sequence from 0.0007 to 0.00075
+Computing next state from time 0.0007 to 0.00075
+The coupling scheme did not converge for the time step from 0.000700 to 0.000725 in time sequence from 0.000700 to 0.000750
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000700 to 0.000725 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.0007 to 0.000725
+The coupling scheme did not converge for the time step from 0.000700 to 0.000713 in time sequence from 0.000700 to 0.000750
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000700 to 0.000713 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.0007 to 0.0007125
+The coupling scheme did not converge for the time step from 0.000700 to 0.000706 in time sequence from 0.000700 to 0.000750
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000700 to 0.000706 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.0007 to 0.00070625
+The coupling scheme did not converge for the time step from 0.000700 to 0.000703 in time sequence from 0.000700 to 0.000750
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000700 to 0.000703 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.0007 to 0.000703125
+Computing time step from 0.000703 to 0.000706 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.000703125 to 0.000706473
+Computing time step from 0.000706 to 0.000710 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.000706473 to 0.000710156
+Computing time step from 0.000710 to 0.000714 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.000710156 to 0.000714208
+Computing time step from 0.000714 to 0.000719 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.000714208 to 0.000718682
+Computing time step from 0.000719 to 0.000723 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.000718682 to 0.000723156
+Computing time step from 0.000723 to 0.000728 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.000723156 to 0.00072763
+Computing time step from 0.000728 to 0.000732 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.00072763 to 0.000732104
+Computing time step from 0.000732 to 0.000737 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.000732104 to 0.000736578
+Computing time step from 0.000737 to 0.000741 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.000736578 to 0.000741052
+Computing time step from 0.000741 to 0.000746 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.000741052 to 0.000745973
+Computing time step from 0.000746 to 0.000750 in time sequence from 0.000700 to 0.000750
+Computing next state from time 0.000745973 to 0.00075
+Computing time sequence from 0.00075 to 0.0008
+Computing next state from time 0.00075 to 0.0008
+The coupling scheme did not converge for the time step from 0.000750 to 0.000775 in time sequence from 0.000750 to 0.000800
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000750 to 0.000775 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.00075 to 0.000775
+The coupling scheme did not converge for the time step from 0.000750 to 0.000763 in time sequence from 0.000750 to 0.000800
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000750 to 0.000763 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.00075 to 0.0007625
+The coupling scheme did not converge for the time step from 0.000750 to 0.000756 in time sequence from 0.000750 to 0.000800
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000750 to 0.000756 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.00075 to 0.00075625
+The coupling scheme did not converge for the time step from 0.000750 to 0.000753 in time sequence from 0.000750 to 0.000800
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000750 to 0.000753 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.00075 to 0.000753125
+Computing time step from 0.000753 to 0.000756 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.000753125 to 0.000756473
+Computing time step from 0.000756 to 0.000760 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.000756473 to 0.000760156
+Computing time step from 0.000760 to 0.000764 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.000760156 to 0.000764208
+Computing time step from 0.000764 to 0.000769 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.000764208 to 0.000768682
+Computing time step from 0.000769 to 0.000773 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.000768682 to 0.000773156
+Computing time step from 0.000773 to 0.000778 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.000773156 to 0.00077763
+Computing time step from 0.000778 to 0.000782 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.00077763 to 0.000782104
+Computing time step from 0.000782 to 0.000787 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.000782104 to 0.000786578
+Computing time step from 0.000787 to 0.000791 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.000786578 to 0.000791052
+Computing time step from 0.000791 to 0.000796 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.000791052 to 0.000795973
+Computing time step from 0.000796 to 0.000800 in time sequence from 0.000750 to 0.000800
+Computing next state from time 0.000795973 to 0.0008
+Computing time sequence from 0.0008 to 0.00085
+Computing next state from time 0.0008 to 0.00085
+The coupling scheme did not converge for the time step from 0.000800 to 0.000825 in time sequence from 0.000800 to 0.000850
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000800 to 0.000825 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.0008 to 0.000825
+The coupling scheme did not converge for the time step from 0.000800 to 0.000813 in time sequence from 0.000800 to 0.000850
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000800 to 0.000813 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.0008 to 0.0008125
+The coupling scheme did not converge for the time step from 0.000800 to 0.000806 in time sequence from 0.000800 to 0.000850
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000800 to 0.000806 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.0008 to 0.00080625
+The coupling scheme did not converge for the time step from 0.000800 to 0.000803 in time sequence from 0.000800 to 0.000850
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000800 to 0.000803 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.0008 to 0.000803125
+Computing time step from 0.000803 to 0.000806 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.000803125 to 0.000806473
+Computing time step from 0.000806 to 0.000810 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.000806473 to 0.000810156
+Computing time step from 0.000810 to 0.000814 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.000810156 to 0.000814208
+Computing time step from 0.000814 to 0.000819 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.000814208 to 0.000818682
+Computing time step from 0.000819 to 0.000823 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.000818682 to 0.000823156
+Computing time step from 0.000823 to 0.000828 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.000823156 to 0.00082763
+Computing time step from 0.000828 to 0.000832 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.00082763 to 0.000832104
+Computing time step from 0.000832 to 0.000837 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.000832104 to 0.000836578
+Computing time step from 0.000837 to 0.000841 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.000836578 to 0.000841052
+Computing time step from 0.000841 to 0.000846 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.000841052 to 0.000845973
+Computing time step from 0.000846 to 0.000850 in time sequence from 0.000800 to 0.000850
+Computing next state from time 0.000845973 to 0.00085
+Computing time sequence from 0.00085 to 0.0009
+Computing next state from time 0.00085 to 0.0009
+The coupling scheme did not converge for the time step from 0.000850 to 0.000875 in time sequence from 0.000850 to 0.000900
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000850 to 0.000875 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.00085 to 0.000875
+The coupling scheme did not converge for the time step from 0.000850 to 0.000863 in time sequence from 0.000850 to 0.000900
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000850 to 0.000863 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.00085 to 0.0008625
+The coupling scheme did not converge for the time step from 0.000850 to 0.000856 in time sequence from 0.000850 to 0.000900
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000850 to 0.000856 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.00085 to 0.00085625
+The coupling scheme did not converge for the time step from 0.000850 to 0.000853 in time sequence from 0.000850 to 0.000900
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000850 to 0.000853 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.00085 to 0.000853125
+Computing time step from 0.000853 to 0.000856 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.000853125 to 0.000856473
+Computing time step from 0.000856 to 0.000860 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.000856473 to 0.000860156
+Computing time step from 0.000860 to 0.000864 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.000860156 to 0.000864208
+Computing time step from 0.000864 to 0.000869 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.000864208 to 0.000868682
+Computing time step from 0.000869 to 0.000873 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.000868682 to 0.000873156
+Computing time step from 0.000873 to 0.000878 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.000873156 to 0.00087763
+Computing time step from 0.000878 to 0.000882 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.00087763 to 0.000882104
+Computing time step from 0.000882 to 0.000887 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.000882104 to 0.000886578
+Computing time step from 0.000887 to 0.000891 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.000886578 to 0.000891052
+Computing time step from 0.000891 to 0.000896 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.000891052 to 0.000895973
+Computing time step from 0.000896 to 0.000900 in time sequence from 0.000850 to 0.000900
+Computing next state from time 0.000895973 to 0.0009
+Computing time sequence from 0.0009 to 0.00095
+Computing next state from time 0.0009 to 0.00095
+The coupling scheme did not converge for the time step from 0.000900 to 0.000925 in time sequence from 0.000900 to 0.000950
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000900 to 0.000925 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.0009 to 0.000925
+The coupling scheme did not converge for the time step from 0.000900 to 0.000913 in time sequence from 0.000900 to 0.000950
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000900 to 0.000913 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.0009 to 0.0009125
+The coupling scheme did not converge for the time step from 0.000900 to 0.000906 in time sequence from 0.000900 to 0.000950
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000900 to 0.000906 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.0009 to 0.00090625
+The coupling scheme did not converge for the time step from 0.000900 to 0.000903 in time sequence from 0.000900 to 0.000950
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000900 to 0.000903 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.0009 to 0.000903125
+Computing time step from 0.000903 to 0.000906 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.000903125 to 0.000906473
+Computing time step from 0.000906 to 0.000910 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.000906473 to 0.000910156
+Computing time step from 0.000910 to 0.000914 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.000910156 to 0.000914208
+Computing time step from 0.000914 to 0.000919 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.000914208 to 0.000918682
+Computing time step from 0.000919 to 0.000923 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.000918682 to 0.000923156
+Computing time step from 0.000923 to 0.000928 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.000923156 to 0.00092763
+Computing time step from 0.000928 to 0.000932 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.00092763 to 0.000932104
+Computing time step from 0.000932 to 0.000937 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.000932104 to 0.000936578
+Computing time step from 0.000937 to 0.000941 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.000936578 to 0.000941052
+Computing time step from 0.000941 to 0.000946 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.000941052 to 0.000945973
+Computing time step from 0.000946 to 0.000950 in time sequence from 0.000900 to 0.000950
+Computing next state from time 0.000945973 to 0.00095
+Computing time sequence from 0.00095 to 0.001
+Computing next state from time 0.00095 to 0.001
+The coupling scheme did not converge for the time step from 0.000950 to 0.000975 in time sequence from 0.000950 to 0.001000
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000950 to 0.000975 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.00095 to 0.000975
+The coupling scheme did not converge for the time step from 0.000950 to 0.000963 in time sequence from 0.000950 to 0.001000
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000950 to 0.000963 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.00095 to 0.0009625
+The coupling scheme did not converge for the time step from 0.000950 to 0.000956 in time sequence from 0.000950 to 0.001000
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000950 to 0.000956 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.00095 to 0.00095625
+The coupling scheme did not converge for the time step from 0.000950 to 0.000953 in time sequence from 0.000950 to 0.001000
+* computing the next state of model 'ImplicitMechanicsModel on [domain]' failed
+** non-linear solver algorithm failed: maximum number of iteration (10) reached.
+Computing time step from 0.000950 to 0.000953 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.00095 to 0.000953125
+Computing time step from 0.000953 to 0.000956 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.000953125 to 0.000956473
+Computing time step from 0.000956 to 0.000960 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.000956473 to 0.000960156
+Computing time step from 0.000960 to 0.000964 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.000960156 to 0.000964208
+Computing time step from 0.000964 to 0.000969 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.000964208 to 0.000968682
+Computing time step from 0.000969 to 0.000973 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.000968682 to 0.000973156
+Computing time step from 0.000973 to 0.000978 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.000973156 to 0.00097763
+Computing time step from 0.000978 to 0.000982 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.00097763 to 0.000982104
+Computing time step from 0.000982 to 0.000987 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.000982104 to 0.000986578
+Computing time step from 0.000987 to 0.000991 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.000986578 to 0.000991052
+Computing time step from 0.000991 to 0.000996 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.000991052 to 0.000995973
+Computing time step from 0.000996 to 0.001000 in time sequence from 0.000950 to 0.001000
+Computing next state from time 0.000995973 to 0.001
+{"name": "dogbone-tet4-csrk", "initialize": 0.0195, "simulation": 234.0005, "total": 234.02}

@@ -1,0 +1,26 @@
+#RADIOSS STARTER
+/BEGIN
+dogbone_mfront
+       110         0
+                  Mg                  mm                   s
+                  Mg                  mm                   s
+/MAT/USER01/1
+MFront_Cowper
+#              RHO_I
+              7.8E-9
+#                  E                  nu
+              205000                  .3
+/PROP/SOLID/1
+steel_prop
+#   Isolid    Ismstr               Icpre               Inpts      Irot    Iframe                  dn
+         0         1                   0                   0         0         0                   0
+#                q_a                 q_b                   h
+                   0                   0                   0
+#             dt_min   istrain
+                    0         1
+/PART/3000001
+dogbone
+         1         1         0
+#include dogbone_tet4.rad
+#include groups.rad
+/END

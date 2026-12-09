@@ -80,7 +80,14 @@ class CaseTest(unittest.TestCase):
         for entry in self.entries(case):
             self.assertIn(entry["component"], COMPONENTS)
         for entry in case["loadings"]:
-            self.assertIn("value", entry)
+            self.assertTrue(("value" in entry) != ("points" in entry),
+                            f"{case['name']}: a loading needs either 'value' or 'points'")
+            if "points" in entry:
+                times = [p[0] for p in entry["points"]]
+                self.assertEqual(times, sorted(times))
+                self.assertAlmostEqual(times[0], 0.0)
+        if "tier" in case:
+            self.assertIn(case["tier"], ("default", "slow"))
         if case.get("manta", {}).get("skip"):
             self.assertTrue(case["manta"].get("skip_reason"),
                             f"{case['name']}: a skipped case must state why")
@@ -125,8 +132,8 @@ class CaseTest(unittest.TestCase):
         keywords = [kw for kw, _ in sections]
         self.assertTrue(any(k.startswith("/NODE") for k in keywords),
                         f"{case['name']}: {starter} has no /NODE section")
-        self.assertTrue(any(k.startswith("/PROP/SOLID") for k in keywords),
-                        f"{case['name']}: {starter} has no /PROP/SOLID section")
+        self.assertTrue(any(k.startswith("/PROP/") for k in keywords),
+                        f"{case['name']}: {starter} has no /PROP section")
         nodes = make_deck.parse_nodes(
             next(ls for kw, ls in sections if kw.startswith("/NODE")))
         groups = make_deck.parse_groups(sections)

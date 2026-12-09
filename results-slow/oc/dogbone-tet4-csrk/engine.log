@@ -1,0 +1,86 @@
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenCourant Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                    Linux 64 bits, GNU compiler                     **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+************************************************************************
+** OpenCourant Software                                               **
+** COPYRIGHT (C) 2026 Siemens                                         **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ ROOT: mfront  RESTART: 0001
+ NUMBER OF HMPP PROCESSES     8
+ 09/12/2026
+ ** MFront/OpenRadioss warning: the
+    temperature is zero or unset. Laws
+    using the Temperature external
+    state variable will see T=0.
+    Define the initial temperature
+    (e.g. /HEAT) if your law uses T.
+ ** MFront/OpenRadioss warning: the
+    temperature is zero or unset. Laws
+    using the Temperature external
+    state variable will see T=0.
+    Define the initial temperature
+    (e.g. /HEAT) if your law uses T.
+     ANIMATION FILE: mfrontA001 WRITTEN
+     ANIMATION FILE: mfrontA002 WRITTEN
+     ANIMATION FILE: mfrontA003 WRITTEN
+     ANIMATION FILE: mfrontA004 WRITTEN
+     ANIMATION FILE: mfrontA005 WRITTEN
+     ANIMATION FILE: mfrontA006 WRITTEN
+     ANIMATION FILE: mfrontA007 WRITTEN
+     ANIMATION FILE: mfrontA008 WRITTEN
+     ANIMATION FILE: mfrontA009 WRITTEN
+     ANIMATION FILE: mfrontA010 WRITTEN
+     RESTART FILES: mfront_0001_[0001-0001].rst WRITTEN
+     ANIMATION FILE: mfrontA011 WRITTEN
+  
+                           ** CPU USER TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .6381E+01 .7286E-01 .1893E+00 .3384E+00 .1662E+00 .8828E-01 .7519E+01
+ 
+                   ** CUMULATIVE CPU TIME SUMMARY **
+  
+ CONTACT SORTING.............: .0000E+00     0.00 % 
+ CONTACT FORCES..............: .7396E-03     0.01 % 
+ ELEMENT FORCES..............: .6381E+01    84.87 % 
+ KINEMATIC COND..............: .7286E-01     0.97 % 
+ INTEGRATION.................: .1893E+00     2.52 % 
+ ASSEMBLING..................: .8828E-01     1.17 % 
+ OTHERS (including I/O)......: .7861E+00    10.46 % 
+ TOTAL.......................: .7519E+01   100.00 % 
+  
+                   ** MEMORY USAGE STATISTICS **
+  
+ TOTAL MEMORY USED .........................:       93 MB
+ MAXIMUM MEMORY PER PROCESSOR...............:       93 MB
+ MINIMUM MEMORY PER PROCESSOR...............:       93 MB
+ AVERAGE MEMORY PER PROCESSOR...............:       93 MB
+  
+                   ** DISK USAGE STATISTICS **
+  
+ TOTAL DISK SPACE USED .....................:         13 MB
+ ANIMATION/H3D/TH/OUTP SIZE ................:          7 MB
+ RESTART FILE SIZE .........................:          6 MB
+  
+ ELAPSED TIME     =          0.98 s
+                          0:00:00
+  
+     NORMAL TERMINATION      
+     TOTAL NUMBER OF CYCLES  :    1001

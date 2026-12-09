@@ -1,0 +1,65 @@
+Treating target 'all'
+f951: Warning: Nonexistent include directory ‘/home/fernando/Build/OpenCourant/tfel-install/share/tfel/mfront/configuration-files’ [-Wmissing-include-dirs]
+lecmuser01.f:2:29:
+
+    2 |      .                NUVAR,IFUNC,MAXFUNC,NFUNC,STIFINT,
+      |                             1~~~~
+Warning: Unused dummy argument ‘ifunc’ at (1) [-Wunused-dummy-argument]
+lecmuser01.f:3:23:
+
+    3 |      .                USERBUF)
+      |                       1~~~~~~
+Warning: Unused dummy argument ‘userbuf’ at (1) [-Wunused-dummy-argument]
+f951: Warning: Nonexistent include directory ‘/home/fernando/Build/OpenCourant/tfel-install/share/tfel/mfront/configuration-files’ [-Wmissing-include-dirs]
+luser01.f:84:15:
+
+   84 |           IF ((T.NE.T).OR.(T.LE.0.D0)) THEN
+      |               1
+Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+luser01.f:97:13:
+
+   97 |         IF ((OFF(IDX).EQ.1).AND.(TIMESTEP.GT.0.D0)) THEN
+      |             1
+Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+luser01.f:128:14:
+
+  128 |           IF (SIG_ETS(J).NE.SIG_ETS(J)) THEN
+      |              1
+Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+luser01.f:4:12:
+
+    4 |      3     EINT   ,NGL    ,SOUNDSP ,VISCMAX ,UVAR    ,OFF     ,
+      |            1~~~
+Warning: Unused dummy argument ‘eint’ at (1) [-Wunused-dummy-argument]
+luser01.f:2:46:
+
+    2 |      1     NEL    ,NUPARAM,NUVAR   ,NFUNC   ,IFUNC   ,NPF    ,
+      |                                              1~~~~
+Warning: Unused dummy argument ‘ifunc’ at (1) [-Wunused-dummy-argument]
+luser01.f:4:20:
+
+    4 |      3     EINT   ,NGL    ,SOUNDSP ,VISCMAX ,UVAR    ,OFF     ,
+      |                    1~~
+Warning: Unused dummy argument ‘ngl’ at (1) [-Wunused-dummy-argument]
+luser01.f:2:55:
+
+    2 |      1     NEL    ,NUPARAM,NUVAR   ,NFUNC   ,IFUNC   ,NPF    ,
+      |                                                       1~~
+Warning: Unused dummy argument ‘npf’ at (1) [-Wunused-dummy-argument]
+luser01.f:3:12:
+
+    3 |      2     TF     ,TIME   ,TIMESTEP,UPARAM  ,RHO     ,VOLUME ,
+      |            1~
+Warning: Unused dummy argument ‘tf’ at (1) [-Wunused-dummy-argument]
+luser01.f:3:20:
+
+    3 |      2     TF     ,TIME   ,TIMESTEP,UPARAM  ,RHO     ,VOLUME ,
+      |                    1~~~
+Warning: Unused dummy argument ‘time’ at (1) [-Wunused-dummy-argument]
+luser01.f:3:55:
+
+    3 |      2     TF     ,TIME   ,TIMESTEP,UPARAM  ,RHO     ,VOLUME ,
+      |                                                       1~~~~~
+Warning: Unused dummy argument ‘volume’ at (1) [-Wunused-dummy-argument]
+The following library has been built :
+- libOpenRadiossBehaviour.so :  JCRK_Tridimensional

@@ -1,0 +1,91 @@
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenCourant Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                    Linux 64 bits, GNU compiler                     **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+************************************************************************
+** OpenCourant Software                                               **
+** COPYRIGHT (C) 2026 Siemens                                         **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ ROOT: rate_slow  RESTART: 0001
+ NUMBER OF HMPP PROCESSES     8
+ 09/12/2026
+ ** MFront/OpenRadioss warning: the
+    temperature is zero or unset. Laws
+    using the Temperature external
+    state variable will see T=0.
+    Define the initial temperature
+    (e.g. /HEAT) if your law uses T.
+     ANIMATION FILE: rate_slowA001 WRITTEN
+     ANIMATION FILE: rate_slowA002 WRITTEN
+     ANIMATION FILE: rate_slowA003 WRITTEN
+     ANIMATION FILE: rate_slowA004 WRITTEN
+     ANIMATION FILE: rate_slowA005 WRITTEN
+     ANIMATION FILE: rate_slowA006 WRITTEN
+     ANIMATION FILE: rate_slowA007 WRITTEN
+     ANIMATION FILE: rate_slowA008 WRITTEN
+     ANIMATION FILE: rate_slowA009 WRITTEN
+     ANIMATION FILE: rate_slowA010 WRITTEN
+     ANIMATION FILE: rate_slowA011 WRITTEN
+     ANIMATION FILE: rate_slowA012 WRITTEN
+     ANIMATION FILE: rate_slowA013 WRITTEN
+     ANIMATION FILE: rate_slowA014 WRITTEN
+     ANIMATION FILE: rate_slowA015 WRITTEN
+     ANIMATION FILE: rate_slowA016 WRITTEN
+     ANIMATION FILE: rate_slowA017 WRITTEN
+     ANIMATION FILE: rate_slowA018 WRITTEN
+     ANIMATION FILE: rate_slowA019 WRITTEN
+     ANIMATION FILE: rate_slowA020 WRITTEN
+     ANIMATION FILE: rate_slowA021 WRITTEN
+     RESTART FILES: rate_slow_0001_[0001-0001].rst WRITTEN
+     ANIMATION FILE: rate_slowA022 WRITTEN
+  
+                           ** CPU USER TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .5647E+02 .9635E+01 .9170E+01 .1192E+02 .1402E+02 .5020E+01 .1355E+03
+ 
+                   ** CUMULATIVE CPU TIME SUMMARY **
+  
+ CONTACT SORTING.............: .0000E+00     0.00 % 
+ CONTACT FORCES..............: .7051E+00     0.52 % 
+ ELEMENT FORCES..............: .5647E+02    41.66 % 
+ KINEMATIC COND..............: .9635E+01     7.11 % 
+ INTEGRATION.................: .9170E+01     6.77 % 
+ ASSEMBLING..................: .5020E+01     3.70 % 
+ OTHERS (including I/O)......: .5454E+02    40.24 % 
+ TOTAL.......................: .1355E+03   100.00 % 
+  
+                   ** MEMORY USAGE STATISTICS **
+  
+ TOTAL MEMORY USED .........................:       78 MB
+ MAXIMUM MEMORY PER PROCESSOR...............:       78 MB
+ MINIMUM MEMORY PER PROCESSOR...............:       78 MB
+ AVERAGE MEMORY PER PROCESSOR...............:       78 MB
+  
+                   ** DISK USAGE STATISTICS **
+  
+ TOTAL DISK SPACE USED .....................:          0 MB
+ ANIMATION/H3D/TH/OUTP SIZE ................:          0 MB
+ RESTART FILE SIZE .........................:          0 MB
+  
+ ELAPSED TIME     =         17.64 s
+                          0:00:17
+  
+     NORMAL TERMINATION      
+     TOTAL NUMBER OF CYCLES  :  145903

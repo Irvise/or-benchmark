@@ -92,8 +92,11 @@ Ogden 50 %-compression case.
 
 ### Which frame is compared
 
-The last animation frame of the OpenCourant run and the last time step of the
-Manta run (both at the fully loaded state). Elements are paired by index:
+The OpenCourant animation frame **closest to `t_end`** and the last time step
+of the Manta run. The engine runs one animation interval past `t_end` so that
+a frame at `t_end` is always written, but the extra frame is not compared: it
+holds the imposed strain and would let viscoplastic laws relax (this caused a
+spurious 2-9 % difference before it was found). Manta ends exactly at `t_end`. Elements are paired by index:
 Radioss `ELEMENT_ID` is `1..N` in order and `tools/rad2msh.py` preserves the
 deck's element order. For the dogbone the pairing was cross-checked against
 centroid distances.

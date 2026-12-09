@@ -107,6 +107,25 @@ def select_nodes(nodes, name):
     raise ValueError(f"unknown boundary {name!r}")
 
 
+def loading_points(load, t_end):
+    """Piecewise-linear curve of a loading, extended flat after the ramp end.
+
+    Radioss extrapolates a two-point curve linearly, so a frame written past
+    the last abscissa would impose a larger value; the trailing flat point
+    prevents that.
+    """
+    if "points" in load:
+        points = [(float(t), float(v)) for t, v in load["points"]]
+        if any(b[0] <= a[0] for a, b in zip(points, points[1:])):
+            raise SystemExit(f"loading times must increase: {points}")
+    else:
+        points = [(0.0, 0.0), (t_end, float(load["value"]))]
+    last_t, last_v = points[-1]
+    if last_t < 1.1 * t_end:
+        points.append((1.1 * t_end, last_v))
+    return points
+
+
 def tra(components):
     """Radioss /BCS translation flags, e.g. ['UX','UZ'] -> '101'."""
     return "".join("1" if f"U{a}" in components else "0" for a in "XYZ")
@@ -177,11 +196,12 @@ def main():
     # property: same as the source except for an explicit Ismstr, which the
     # or_test documentation recommends for user laws.
     ismstr = case.get("radioss", {}).get("ismstr", 1)
-    prop_sections = [kw for kw, _ in mesh_sections if kw.startswith("/PROP/SOLID")]
+    prop_sections = [(kw, ls) for kw, ls in mesh_sections if kw.startswith("/PROP/")]
     if not prop_sections:
-        raise SystemExit(f"{mesh_src}: no /PROP/SOLID section to base the "
-                         f"property card on")
-    prop_parts = prop_sections[0].split("/")
+        raise SystemExit(f"{mesh_src}: no /PROP section to base the property "
+                         f"card on")
+    prop_kw, prop_lines = prop_sections[0]
+    prop_parts = prop_kw.split("/")
     prop_id = prop_parts[3] if len(prop_parts) > 3 else "1"
     # /PART data: a title line followed by the numeric line "prop mat ..."
     part_values = next(
@@ -192,11 +212,17 @@ def main():
         raise SystemExit(
             f"{mesh_src}: /PART references property {part_values[0]} but the "
             f"source property card is /PROP/SOLID/{prop_id}")
-    lines += [f"/PROP/SOLID/{prop_id}", "prop"]
-    lines.append("#   Isolid    Ismstr")
-    lines.append(f"{0:>10d}{ismstr:>10d}")
-    lines.append(f"{0:>10d}{0:>10d}{0:>10d}")
-    lines.append(f"{0:>10d}{1:>10d}")
+    if prop_kw.startswith("/PROP/SOLID"):
+        lines += [f"/PROP/SOLID/{prop_id}", "prop"]
+        lines.append("#   Isolid    Ismstr")
+        lines.append(f"{0:>10d}{ismstr:>10d}")
+        lines.append(f"{0:>10d}{0:>10d}{0:>10d}")
+        lines.append(f"{0:>10d}{1:>10d}")
+    else:
+        # Frame-based property cards (/PROP/TYPE6, ...) are copied verbatim:
+        # Ismstr cannot be overridden without rewriting their fixed layout.
+        lines.append(prop_kw)
+        lines += prop_lines
 
     # boundary conditions: one card per constraint group, merged by group
     groups = OrderedDict()
@@ -224,9 +250,8 @@ def main():
         # frame written slightly past t_end still sees the target value.
         # Radioss extrapolates a two-point curve linearly (5% of overshoot for
         # a 5% longer run), which is significant for stiff laws.
-        lines.append(f"{0:>20.6f}{0:>20.6f}")
-        lines.append(f"{t_end:>20.6f}{load['value']:>20.6f}")
-        lines.append(f"{1.1 * t_end:>20.6f}{load['value']:>20.6f}")
+        for t, v in loading_points(load, t_end):
+            lines.append(f"{t:>20.6f}{v:>20.6f}")
         lines.append(f"/GRNOD/NODE/{gid}")
         lines.append(f"load_{load['boundary']}_{load['component']}")
         lines += format_node_list(ids)
@@ -248,9 +273,11 @@ def main():
     # engine deck: fixed integration settings (see docs/METHODOLOGY.md). The
     # source engine deck is deliberately not reused, so every generated case
     # runs with the same output frequency and time-step control.
-    # Run slightly past the ramp end so that the last animation frame sees the
-    # fully loaded state; the FUNCT's third point keeps the load constant there
-    # (Radioss extrapolates a two-point curve linearly).
+    # Run one animation interval past the ramp so that a frame at exactly
+    # t_end is written (a frame at the very end of the run can be missed by
+    # floating point). The comparison then selects the frame at t_end, not the
+    # last one: an extra held frame would let viscoplastic laws relax and was
+    # measured as a spurious 7-9% difference on the Cowper-Symonds cases.
     out = ["#RADIOSS ENGINE", "/TITLE", f"{root} manta-equivalent", "/VERS/110",
            "/TFILE", "1.0E-4", "/PRINT/100", f"/RUN/{root}/1",
            f"{1.05 * t_end:>20.6f}",

@@ -1,0 +1,74 @@
+{
+  "name": "rate-slow",
+  "mesh": {
+    "type": "grid",
+    "numberOfElements": [
+      1,
+      1,
+      1
+    ],
+    "lengths": [
+      10,
+      10,
+      10
+    ]
+  },
+  "material": {
+    "library": "manta/materials/lib/libJCRK-generic.so",
+    "behavior": "JCRK",
+    "properties": {
+      "YoungModulus": 205000.0,
+      "PoissonRatio": 0.3
+    }
+  },
+  "constraints": [
+    {
+      "boundary": "bottom",
+      "component": "UX"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UY"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UZ"
+    },
+    {
+      "boundary": "top",
+      "component": "UX"
+    },
+    {
+      "boundary": "top",
+      "component": "UY"
+    }
+  ],
+  "loadings": [
+    {
+      "boundary": "top",
+      "component": "UZ",
+      "value": 0.5
+    }
+  ],
+  "times": {
+    "tEnd": 0.2,
+    "nIncr": 200
+  },
+  "post": {
+    "field": "Stress"
+  },
+  "radioss": {
+    "ismstr": 1
+  },
+  "compare": true,
+  "note": "Slow loading (or_test rates/r3), 5% in 0.2 s. Expensive: the RungeKutta law integrates over a long physical time (slow tier).",
+  "opencourant": {
+    "source_dir": "/home/fernando/Build/or_test/tests/single-element/rates",
+    "behaviour": "/home/fernando/Build/or_test/behaviours/JCRK.mfront",
+    "starter": "mfront_r3_0000.rad",
+    "engine": "mfront_r3_0001.rad",
+    "equivalent_deck": true,
+    "case_file": "single-element/rate-slow.json"
+  },
+  "tier": "slow"
+}

@@ -56,6 +56,8 @@ def main():
     ap.add_argument("cases", nargs="*")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--reps", type=int, default=1)
+    ap.add_argument("--slow", action="store_true",
+                    help="also run cases marked with a slow tier")
     ap.add_argument("--results", default=os.path.join(BENCH_ROOT, "results"))
     args = ap.parse_args()
 
@@ -73,6 +75,12 @@ def main():
     for path in paths:
         cfg = json.load(open(path))
         name = cfg["name"]
+        if args.all and cfg.get("tier") == "slow" and not args.slow:
+            record = {"name": name, "status": "skipped",
+                      "reason": "slow tier (rerun with --slow)"}
+            print(json.dumps(record), flush=True)
+            results.append(record)
+            continue
         if cfg.get("manta", {}).get("skip"):
             record = {"name": name, "status": "skipped",
                       "reason": cfg["manta"].get("skip_reason", "")}

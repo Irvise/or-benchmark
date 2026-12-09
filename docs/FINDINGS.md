@@ -44,22 +44,32 @@ correctness comparison at finite strain.
 
 ---
 
-## B. Rate-dependent plastic laws differ by a few percent
+## B. Rate-dependent plastic laws: originally 2-9 %, caused by a harness hold
 
-| case | law | von Mises diff |
+The first version reported 2.22 % (`law44-shear`, Cowper-Symonds implicit) and
+9.19 % (`csrk`, RungeKutta). Both are rate-dependent laws, so the difference
+was attributed to the rate form.
+
+It was actually a **harness bug**: to make sure the last animation frame was
+fully loaded, the generated engine ran 5 % past the ramp end. The imposed
+strain is then held constant for 5 % of the run, during which a viscoplastic
+law keeps flowing and **relaxes the stress**. The effect grows as the strain
+rate decreases (the Cowper-Symonds overstress is then small and the stress is
+very sensitive to the plastic strain increment):
+
+| strain rate | diff with the 5 % hold | diff without |
 |---|---|---|
-| law44-shear | Cowper-Symonds, Implicit DSL | 2.22 % |
-| csrk | Cowper-Symonds, RungeKutta DSL | 9.19 % |
+| 10 /s | 0.27 % | 0.57 % |
+| 1 /s | 9.19 % | 0.04 % |
+| 0.1 /s | 7.10 % | 0.00 % |
 
-Both are rate-dependent. The rate factor is evaluated from the plastic strain
-rate, which the explicit driver computes per tiny cycle and the implicit driver
-per increment. The `or_test` notes document a ~2.2 % *law-level* rate-form
-difference for exactly this Cowper-Symonds behaviour, which matches
-`law44-shear`. The RungeKutta variant is further off (9.19 %) — the RK
-integration adds its own rate of accuracy; this is reported as a finding, not
-hidden.
+The run still extends one animation interval past `t_end` (so a frame exactly
+at `t_end` is written), but the comparison now **selects the frame at
+`t_end`** instead of the last one (`opencourant/run.py::select_frame`). With
+that, all the rate-dependent cases agree to 0.0-0.6 %.
 
-Rate-independent and hyperelastic cases are not affected (0.00–0.27 %).
+Corroborating evidence: the heavy `dogbone-tet4-csrk` case used the original
+deck (which ends exactly at `t_end`, no hold) and agreed to 0.30 % all along.
 
 ---
 
@@ -82,6 +92,26 @@ Manta is also notably slower on `x300` (5.4x vs 0.9x on shear) because the
 Newton iterations converge much less easily under extreme deformation.
 
 ---
+
+## C2. Cyclic, rate-sweep and orthotropic cases
+
+| case | comparison | von Mises diff |
+|---|---|---|
+| cyclic (load-unload-reload) | JCRK | 0.36 % |
+| rate-fast (5 % in 1 ms) | JCRK | 0.50 % |
+| rate-slow (5 % in 0.2 s) | JCRK | 0.00 % |
+| ortho-elastic (2 % shear) | OrthoHooke | 0.27 % |
+
+The cyclic case uses a piecewise-linear loading (`points` in the case JSON),
+which is reproduced as a multi-point Radioss `FUNCT`. The orthotropic case
+needed two harness features: the `RotationMatrixToMaterialFrame` loading
+(`material.rotationMatrix`, identity here) and a `/PROP/TYPE6` deck; the
+generator now copies non-`/PROP/SOLID` property cards verbatim.
+
+Note on the orthotropic library: `OrthoHooke.mfront` declares
+`@Library OrthoHooke`, so MFront prefixes the exported symbols
+(`OrthoHookeOrthoHooke_BehaviourType`). The case therefore uses the decorated
+behaviour name; the same applies to `ElasticTest` (`TestElasticElasticTest`).
 
 ## D. tet10 implicit mechanics is not usable in this Manta build
 
@@ -170,7 +200,11 @@ documented here; OpenCourant runs it.
    codes converged to different modes (31 % on the elastic case). The cases now
    use a kinematically determined homogeneous deformation, and the Radioss
    deck is regenerated to match.
-5. **Non-equivalent ramps between sides.** A temporary script pointed the deck
+5. **Hold after the ramp (stress relaxation).** Running 5 % past `t_end` held
+   the imposed strain and let viscoplastic laws relax; it accounted for the
+   whole 2-9 % difference of the Cowper-Symonds cases (see section B). The
+   comparison now selects the frame at `t_end`.
+6. **Non-equivalent ramps between sides.** A temporary script pointed the deck
    generator at the original case file (1 ms ramp) while the Manta side used a
    different one (20 ms). The seen agreement (0.25 %) was a coincidence of
    matching final strain; the harness now always regenerates from the case that

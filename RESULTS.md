@@ -23,19 +23,30 @@ kinematically determined, homogeneous boundary-value problem.
 
 | case | model | Manta (s) | OC engine (s) | perf M/OC | OC wall (s) |
 |---|---|---|---|---|---|
-| kin | 1 hex8, elastic | 0.013 | 0.03 | 0.44x (−56 %) | 3.20 |
-| law44-shear | 1 hex8, Cowper-Symonds | 0.183 | 1.25 | 0.15x (−85 %) | 4.72 |
-| csrk | 1 hex8, Cowper-Symonds (rk) | 0.193 | 1.24 | 0.16x (−84 %) | 4.50 |
-| law2-jc | 1 hex8, Johnson-Cook (rk) | 13.37 | 2.04 | 6.56x (+556 %) | 5.32 |
-| ogden-fs | 1 hex8, 5 % hyperelastic | 0.191 | 0.14 | 1.36x (+36 %) | 4.94 |
-| ogden-comp-20 | 1 hex8, 20 % compression | 0.189 | 0.15 | 1.26x (+26 %) | 5.05 |
-| ogden-comp-50 | 1 hex8, 50 % compression | 0.185 | 0.21 | 0.88x (−12 %) | 5.01 |
-| ogden-tens-50 | 1 hex8, λ = 1.5 | 0.186 | 0.13 | 1.43x (+43 %) | 4.91 |
-| extreme-s200 | 1 hex8, shear γ = 0.6 | 0.093 | 0.10 | 0.93x (−7 %) | 3.58 |
-| extreme-x300 | 1 hex8, λ = 4 tension + shear | 0.537 | 0.10 | 5.37x (+437 %) | 3.27 |
-| dogbone-tet4 | 10 224 tet4, Cowper-Symonds | 8.65 | 2.00 | 4.32x (+332 %) | 5.57 |
-| dogbone-tet10 | 10 224 tet10 | not solvable | 7.38 | – | 11.03 |
-| crystal-bar-ax001 | 1080 hex8, crystal viscoplasticity | not solvable | 1.91 | – | – |
+| kin | 1 hex8, elastic | 0.016 | 0.03 | 0.52x (−48 %) | 3.11 |
+| law44-shear | 1 hex8, Cowper-Symonds | 0.197 | 1.25 | 0.16x (−84 %) | 4.61 |
+| csrk | 1 hex8, Cowper-Symonds (rk) | 0.193 | 1.27 | 0.15x (−85 %) | 4.51 |
+| law2-jc | 1 hex8, Johnson-Cook (rk) | 13.55 | 2.07 | 6.54x (+554 %) | 5.23 |
+| cyclic | 1 hex8, load-unload-reload | 0.240 | 0.07 | 3.42x (+242 %) | 3.30 |
+| rate-fast | 1 hex8, 5 % in 1 ms | 0.203 | 0.10 | 2.03x (+103 %) | 3.39 |
+| ogden-fs | 1 hex8, 5 % hyperelastic | 0.203 | 0.14 | 1.45x (+45 %) | 5.18 |
+| ogden-comp-20 | 1 hex8, 20 % compression | 0.216 | 0.17 | 1.27x (+27 %) | 4.98 |
+| ogden-comp-50 | 1 hex8, 50 % compression | 0.209 | 0.22 | 0.95x (−5 %) | 5.34 |
+| ogden-tens-50 | 1 hex8, λ = 1.5 | 0.199 | 0.14 | 1.42x (+42 %) | 5.24 |
+| ortho-elastic | 1 hex8, orthotropic shear | 0.027 | 1.85 | 0.01x (−99 %) | 5.23 |
+| extreme-s200 | 1 hex8, γ = 0.6 shear | 0.100 | 0.10 | 1.00x (−0 %) | 3.48 |
+| extreme-x300 | 1 hex8, λ = 4 + shear | 0.577 | 0.10 | 5.77x (+477 %) | 3.32 |
+| dogbone-tet4 | 10 224 tet4, Cowper-Symonds | 9.22 | 1.97 | 4.68x (+368 %) | 5.56 |
+| dogbone-tet10 | 10 224 tet10 | not solvable | 7.54 | – | – |
+| crystal-bar-ax001 | 1080 hex8, crystal | not solvable | – | – | – |
+| dogbone-tet4-csrk | 10 224 tet4, Cowper-Symonds (rk) | 234.0 | 0.98 | 239x | 4.20 |
+| rate-slow | 1 hex8, 5 % in 0.2 s | 87.4 | 17.64 | 4.95x | 20.82 |
+
+The last two rows are the **slow tier** (`--slow`): they take minutes in Manta
+because the RungeKutta law integrates over a long physical time (or over
+10 224 elements), so they are excluded from the default suite. They are the
+strongest cases for the law cost: `dogbone-tet4-csrk` is 239x slower in Manta
+than in the explicit engine, while `rate-slow` is 4.95x.
 
 **perf M/OC** is the Manta simulation time divided by the OpenCourant engine
 time (the generated column in `run_benchmark.py`); positive differences mean
@@ -57,16 +68,21 @@ output is converted to Cauchy (`σ = P Fᵀ/J`).
 | case | von Mises: OC / Manta | median diff | trace: OC / Manta |
 |---|---|---|---|
 | kin (elastic) | 4.2709 / 4.2739 MPa | **0.07 %** | 10.53 / 10.50 |
-| law44-shear | 226.20 / 231.33 MPa | 2.22 % | 51.3 / 0.0 |
-| csrk | 260.29 / 286.63 MPa | 9.19 % | 51.3 / 0.0 |
+| law44-shear | 231.21 / 231.33 MPa | **0.05 %** | 51.2 / 0.0 |
+| csrk | 286.51 / 286.63 MPa | **0.04 %** | 51.2 / 0.0 |
 | law2-jc | 308.13 / 308.12 MPa | **0.00 %** | 10301 / 10250 |
+| cyclic | 565.58 / 567.62 MPa | **0.36 %** | 25625 / 25625 |
+| rate-fast | 438.56 / 440.77 MPa | **0.50 %** | 25625 / 25625 |
 | ogden-fs (5 %) | 0.0509 / 0.0509 MPa | **0.01 %** | 9.92 / 10.42 |
 | ogden-comp-20 | 0.2953 / 0.2953 MPa | **0.00 %** | −52.08 / −41.67 |
-| ogden-comp-50 | 43.1140 / 43.1141 MPa | **0.00 %** | −208.33 / −104.17 |
+| ogden-comp-50 | 43.114 / 43.114 MPa | **0.00 %** | −208.33 / −104.17 |
 | ogden-tens-50 (λ = 1.5) | 44.5204 / 44.5203 MPa | **0.00 %** | 69.44 / 104.17 |
+| ortho-elastic | 173.68 / 173.21 MPa | **0.27 %** | 4.12 / 0 |
 | extreme-s200 (γ = 0.6) | 863.18 / 872.70 MPa | 1.09 % | 45379 / 0 |
 | extreme-x300 (λ = 4) | 1662.88 / 1685.14 MPa | 1.32 % | 512500 / 1537500 |
 | dogbone-tet4 | 407.97 / 408.62 MPa | **0.27 %** (corr. 0.9999) | 442.0 / 442.9 |
+| dogbone-tet4-csrk | 413.66 / 414.11 MPa | **0.30 %** (corr. 0.9986) | 442.1 / 442.9 |
+| rate-slow | 327.000 / 327.001 MPa | **0.00 %** | 25625 / 25625 |
 
 ## Investigation: the initial 42 % difference on `ogden-comp-50`
 

@@ -61,7 +61,8 @@ the comparison isolates the law + solver cost.
 ./tools/make_meshes.sh
 
 # everything, 3 repetitions per case
-python3 run_benchmark.py --reps 3
+python3 run_benchmark.py --reps 3          # default cases
+python3 run_benchmark.py --reps 3 --slow   # also the expensive cases
 
 # a single case (much faster while developing)
 python3 manta/run.py cases/single-element/law44-shear.json --reps 1
@@ -119,6 +120,11 @@ A case is a JSON file; one file drives both codes:
   or_test decks are used verbatim.
 * `material.rotationMatrix` provides the `RotationMatrixToMaterialFrame`
   loading required by behaviours with a material frame (single-crystal laws).
+* A loading is `{"boundary", "component", "value"}` for a single ramp, or
+  `{"boundary", "component", "points": [[t, value], ...]}` for a
+  piecewise-linear (e.g. cyclic) curve.
+* Cases with `"tier": "slow"` are skipped by `--all` unless `--slow` is given
+  (explicit case paths always run).
 * `post.field` is the Manta integration-point field to compare. For
   finite-strain behaviours use `FirstPiolaKirchhoffStress` together with
   `"deformationGradient": true`; `tools/compare.py` converts it to Cauchy
@@ -159,6 +165,10 @@ single-element cases the equivalent deck is generated.
 * A failing OpenCourant deck generation or run is recorded the same way.
 * A comparison error (unreadable VTK, missing stress field, non-positive `J`)
   is recorded per case instead of aborting the summary.
+* The OpenCourant result compared is the animation frame closest to `t_end`
+  (the end of the imposed ramp), not the last frame: the run extends one
+  animation interval past the ramp so that frame exists, and a frame after it
+  would hold the strain and let viscoplastic laws relax.
 * Cases that cannot run on one side are marked with
   `"manta": {"skip": true, "skip_reason": ...}`; the other side still runs.
 
