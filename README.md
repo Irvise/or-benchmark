@@ -123,7 +123,10 @@ directions, so the strain field is uniform and both codes must reproduce the
 same stress. The generated Radioss deck uses exactly the same BCs.
 
 The ramp is chosen slow compared with the wave transit time so that the
-explicit run is quasi-static (e.g. 0.2 mm over 20 ms on a 10 mm element).
+explicit run is quasi-static (e.g. 0.2 mm over 20 ms on a 10 mm element), and
+it is given a flat segment after the end of the ramp: Radioss extrapolates a
+two-point `FUNCT` linearly, so a frame written after `t_end` would otherwise
+impose a slightly larger displacement (see `RESULTS.md`).
 
 ### Comparison is restricted to comparable cases
 

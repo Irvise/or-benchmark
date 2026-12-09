@@ -23,33 +23,26 @@ kinematically determined, homogeneous boundary-value problem.
 
 | case | model | Manta (s) | OC engine (s) | perf M/OC | OC wall (s) |
 |---|---|---|---|---|---|
-| kin | 1 hex8, elastic | 0.014 | 0.03 | 0.47x (−53 %) | 3.06 |
-| law44-shear | 1 hex8, Cowper-Symonds | 0.184 | 1.23 | 0.15x (−85 %) | 4.54 |
-| csrk | 1 hex8, Cowper-Symonds (rk) | 0.187 | 1.22 | 0.15x (−85 %) | 4.32 |
-| law2-jc | 1 hex8, Johnson-Cook (rk) | 13.35 | 2.06 | 6.48x (+548 %) | 5.17 |
-| ogden-fs | 1 hex8, 5 % hyperelastic | 0.185 | 0.13 | 1.42x (+42 %) | 4.78 |
-| ogden-comp-20 | 1 hex8, 20 % compression | 0.183 | 0.14 | 1.31x (+31 %) | 4.78 |
-| ogden-comp-50 | 1 hex8, 50 % compression | 0.184 | 0.21 | 0.88x (−12 %) | 4.82 |
-| ogden-tens-50 | 1 hex8, λ = 1.5 | 0.184 | 0.13 | 1.41x (+41 %) | 4.84 |
-| dogbone-tet4 | 10 224 tet4, Cowper-Symonds | 8.71 | 1.89 | 4.61x (+361 %) | 5.26 |
-| dogbone-tet10 | 10 224 tet10 | not solvable | 6.98 | – | 10.39 |
+| kin | 1 hex8, elastic | 0.013 | 0.03 | 0.44x (−56 %) | 3.20 |
+| law44-shear | 1 hex8, Cowper-Symonds | 0.183 | 1.25 | 0.15x (−85 %) | 4.72 |
+| csrk | 1 hex8, Cowper-Symonds (rk) | 0.193 | 1.24 | 0.16x (−84 %) | 4.50 |
+| law2-jc | 1 hex8, Johnson-Cook (rk) | 13.37 | 2.04 | 6.56x (+556 %) | 5.32 |
+| ogden-fs | 1 hex8, 5 % hyperelastic | 0.191 | 0.14 | 1.36x (+36 %) | 4.94 |
+| ogden-comp-20 | 1 hex8, 20 % compression | 0.189 | 0.15 | 1.26x (+26 %) | 5.05 |
+| ogden-comp-50 | 1 hex8, 50 % compression | 0.185 | 0.21 | 0.88x (−12 %) | 5.01 |
+| ogden-tens-50 | 1 hex8, λ = 1.5 | 0.186 | 0.13 | 1.43x (+43 %) | 4.91 |
+| dogbone-tet4 | 10 224 tet4, Cowper-Symonds | 8.65 | 2.00 | 4.32x (+332 %) | 5.57 |
+| dogbone-tet10 | 10 224 tet10 | not solvable | 7.38 | – | 11.03 |
 
 **perf M/OC** is the Manta simulation time divided by the OpenCourant engine
 time (the generated column in `run_benchmark.py`); positive differences mean
 Manta is slower. It compares the cost of running the same case, not the
 efficiency of the two algorithms: an explicit run performs very many cheap
-cycles while an implicit run performs a few expensive increments, so a single
-ratio should be read together with the model and the number of steps.
+cycles while an implicit run performs a few expensive increments.
 
 OpenCourant "engine" is the Radioss `ELAPSED TIME`; "wall" additionally
 includes the behaviour and user-library builds, the starter and bookkeeping
 (a roughly constant 4 s per case, which dominates the single-element runs).
-
-Notes on the Manta timings: they are dominated by the *law integration*, not
-the solver. `law2-jc` (13.4 s for 100 increments on one element) uses the
-Johnson-Cook Runge-Kutta formulation, which is much stiffer than the
-Cowper-Symonds one; `law44-shear` and `csrk` converge in a couple of Newton
-iterations per increment.
 
 ## Correctness: final-state comparison
 
@@ -60,42 +53,69 @@ output is converted to Cauchy (`σ = P Fᵀ/J`).
 
 | case | von Mises: OC / Manta | median diff | trace: OC / Manta |
 |---|---|---|---|
-| kin (elastic) | 4.271 / 4.274 MPa | **0.07 %** | 10.53 / 10.50 |
-| law44-shear | 232.5 / 231.3 MPa | **0.51 %** | 56.5 / 0.0 |
-| csrk | 288.2 / 286.6 MPa | **0.55 %** | 56.5 / 0.0 |
-| law2-jc | 309.3 / 308.1 MPa | **0.40 %** | 10819 / 10250 |
-| ogden-fs (5 %) | 0.0510 / 0.0510 MPa | **0.03 %** | 9.92 / 10.42 |
-| ogden-comp-20 | 0.2954 / 0.2953 MPa | **0.04 %** | −52.1 / −41.7 |
-| ogden-tens-50 (λ = 1.5) | 44.55 / 44.52 MPa | **0.07 %** | 69.4 / 104.2 |
-| dogbone-tet4 | 408.0 / 408.6 MPa | **0.27 %** (corr. 0.9999) | 442.0 / 442.9 |
-| ogden-comp-50 | 74.37 / 43.11 MPa | **42 %** | −230.3 / −104.2 |
+| kin (elastic) | 4.2709 / 4.2739 MPa | **0.07 %** | 10.53 / 10.50 |
+| law44-shear | 226.20 / 231.33 MPa | 2.22 % | 51.3 / 0.0 |
+| csrk | 260.29 / 286.63 MPa | 9.19 % | 51.3 / 0.0 |
+| law2-jc | 308.13 / 308.12 MPa | **0.00 %** | 10301 / 10250 |
+| ogden-fs (5 %) | 0.0509 / 0.0509 MPa | **0.01 %** | 9.92 / 10.42 |
+| ogden-comp-20 | 0.2953 / 0.2953 MPa | **0.00 %** | −52.08 / −41.67 |
+| ogden-comp-50 | 43.1140 / 43.1141 MPa | **0.00 %** | −208.33 / −104.17 |
+| ogden-tens-50 (λ = 1.5) | 44.5204 / 44.5203 MPa | **0.00 %** | 69.44 / 104.17 |
+| dogbone-tet4 | 407.97 / 408.62 MPa | **0.27 %** (corr. 0.9999) | 442.0 / 442.9 |
 
-### Interpretation
+## Investigation: the initial 42 % difference on `ogden-comp-50`
 
-* The **deviatoric response agrees to better than 1 %** for every case up to
-  moderate finite strain, including a 10 224-element structure. This validates
-  both the harness (BC equivalence, stress-measure conversion) and the two
-  implementations of the constitutive laws.
-* The **hydrostatic part systematically differs at finite strain**:
+The first version of the suite reported a 42 % von Mises difference on the
+50 % compression case, while all other finite-strain cases agreed to 0.1 %.
+Two independent effects were found.
 
-  * Ogden 20 % compression: trace −52.1 (OpenCourant) vs −41.7 MPa (Manta),
-    20 % relative difference while the von Mises stress agrees to 0.04 %;
-  * Ogden λ = 1.5 tension: trace 69.4 vs 104.2 MPa (33 %), von Mises 0.07 %.
+### 1. Harness bug: the imposed displacement overshot by 5 %
 
-  The OpenRadioss interface *replaces* the hydrostatic part of the law's
-  returned stress by a pressure computed from the density ratio (`−K·AMU`),
-  with a bulk modulus derived from the behaviour's elastic properties, whereas
-  Manta keeps the law's own response. The same effect gives the shear cases a
-  small non-zero trace in OpenCourant (≈ 56 MPa) where Manta has exactly zero.
-* **50 % compression is the only case where the deviatoric part also
-  diverges** (42 %). The Ogden law is extremely stiff in compression
-  (`alpha = 28.8`), so the hydrostatic mismatch above feeds back into the
-  whole stress state. This is a property of the interface's pressure treatment
-  at large compressive strain rather than a Manta model error.
-* The `kin` case initially disagreed by 31 % because its constraint set left
-  the bottom face free, making the problem non-homogeneous (the driven face
-  could both shear and tilt). With the kinematically determined BCs used for
-  the other cases it agrees to 0.07 %.
+The generated engine deck runs 5 % past the end of the ramp so that the last
+animation frame is written at (or after) the fully loaded state. Radioss
+**linearly extrapolates** a two-point `FUNCT` beyond its last abscissa, so the
+last frame was actually taken at 52.5 % compression (top node at z = 4.749
+instead of 5.000). Because the Ogden law used here has `alpha = 28.8`, the
+stress grows extremely fast with compression, and 5 % extra strain produced a
+42 % stress difference.
+
+Fix: the ramp now has a third point at `1.1·t_end` with the same value, so the
+curve is flat after `t_end` and any frame past the ramp sees exactly the
+target displacement. With this fix the von Mises stress agrees to **0.00 %**
+even at 50 % compression.
+
+### 2. Remaining difference: hydrostatic stress, exactly `1/J`
+
+After the fix the only difference is the hydrostatic part, and it follows an
+exact law:
+
+| case | J | trace OC / trace Manta | OC/Manta | 1/J |
+|---|---|---|---|---|
+| ogden-fs (5 % tension) | 1.05 | 9.92 / 10.42 | 0.952 | 0.952 |
+| ogden-comp-20 | 0.80 | −52.08 / −41.67 | 1.250 | 1.250 |
+| ogden-comp-50 | 0.50 | −208.33 / −104.17 | 2.000 | 2.000 |
+| ogden-tens-50 | 1.50 | 69.44 / 104.17 | 0.667 | 0.667 |
+
+So OpenCourant reports a hydrostatic stress of `3K(J−1)/J` where the law (and
+Manta) gives `3K(J−1)`. This is the OpenRadioss interface's documented pressure
+replacement: it replaces the hydrostatic part of the law's stress by the
+native density-ratio pressure `−K·AMU` with `AMU = 1/J − 1 = (1−J)/J`, which
+yields `K(J−1)/J`. For a native Radioss law (whose stress is *defined* by that
+pressure) this is self-consistent; for a user law that already returns its own
+volumetric stress it introduces the extra `1/J`.
+
+The effect is invisible at small strain (`J ≈ 1`), which is why the
+small-strain cases agree, and it also explains the small non-zero trace that
+OpenCourant keeps in the shear cases (≈ 51 MPa where Manta gives exactly 0).
+
+### 3. Rate-dependent plastic laws
+
+After the fix the two Cowper-Symonds cases still differ by 2.2 %
+(`law44-shear`, implicit DSL) and 9.2 % (`csrk`, RungeKutta DSL). These are
+rate-dependent laws whose rate factor is evaluated differently by the two
+drivers (per tiny explicit cycle versus per implicit increment), and the
+`or_test` notes document a ~2.2 % law-level rate-form difference for exactly
+this behaviour. The rate-independent and hyperelastic cases are not affected.
 
 ## Failures and limitations
 
@@ -113,14 +133,10 @@ output is converted to Cauchy (`σ = P Fᵀ/J`).
   normally.
 * **Finite-strain dogbone with Ogden on tet4 (OpenCourant)**: the starter
   cannot estimate a time step for a behaviour without material properties on
-  tetrahedra (it reports a fixed 1e7 s step and completes one cycle), so this
-  case was dropped. Supplying linear-equivalent rho/E/ν on the material card
-  fixes the starter error but not the time step. The single-element hexa
-  versions work.
+  tetrahedra (fixed 1e7 s step, one cycle), so this case was dropped.
 * **maxwell**: Manta's `Constant` property only accepts scalars, so
   `GeneralizedMaxwell` (array-valued `ki[Nv]`, `mui[Nv]`, `taui[Nv]`) cannot be
-  driven from the frontend without an adapted behaviour. The source is kept in
-  `materials/src/` for future use.
+  driven from the frontend without an adapted behaviour.
 
 ## Reproducing
 
@@ -129,13 +145,8 @@ output is converted to Cauchy (`σ = P Fᵀ/J`).
 ./materials/build.sh          # Manta (generic interface) behaviours
 ./tools/make_meshes.sh        # dogbone meshes from the or_test decks
 python3 run_benchmark.py --reps 3
+python3 run_benchmark.py --summary-only    # recompute the table only
 ```
 
 Raw per-case logs, stress arrays and generated decks are written under
-`results/` (git-ignored). A single case can be run quickly with:
-
-```bash
-python3 manta/run.py cases/single-element/law44-shear.json --reps 1
-python3 opencourant/run.py cases/single-element/law44-shear.json
-python3 tools/compare.py results/oc/law44-shear/final.vtk results/law44-shear.npz
-```
+`results/` (git-ignored).

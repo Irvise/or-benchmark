@@ -194,8 +194,13 @@ def main():
         gid = 200 + i
         lines.append(f"/FUNCT/{i}")
         lines.append(f"ramp_{i}")
+        # Three points: the third one makes the curve flat after t_end, so a
+        # frame written slightly past t_end still sees the target value.
+        # Radioss extrapolates a two-point curve linearly (5% of overshoot for
+        # a 5% longer run), which is significant for stiff laws.
         lines.append(f"{0:>20.6f}{0:>20.6f}")
         lines.append(f"{t_end:>20.6f}{load['value']:>20.6f}")
+        lines.append(f"{1.1 * t_end:>20.6f}{load['value']:>20.6f}")
         lines.append(f"/GRNOD/NODE/{gid}")
         lines.append(f"load_{load['boundary']}_{load['component']}")
         lines += format_node_list(ids)
