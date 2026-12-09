@@ -80,6 +80,11 @@ law):
 | option | result |
 |---|---|
 | `nIncr` 5 → 40 | structural case scales with the number of increments (expected); RungeKutta cases unchanged (auto-substepping) |
+| `nIncr` 20 → 10 on `dogbone-tet4` | **5.49 s instead of 9.2 s**, final stress within 0.04 % (median) of the 20-increment run and the OpenCourant agreement unchanged (0.26 %). The 20-increment setting was over-resolved; the case now uses 10 |
+| Newton `maximumNumberOfIterations` 10 → 25 | 8.72 s (no change) — the same number of assemblies is needed |
+| `allowSubStepping = false` with 25 iterations | 8.81 s (no change) |
+| Newton `relativeConvergenceTolerance` 1e-4 | 8.47 s (≈ 6 %); on `law2-jc` 1e-4 / 1e-3 give 13.6 / 13.4 s (no change) |
+| `linearSolver = {'direct': {'factorizationBackend': 'superlu_dist'}}` | 11.4 s (slower than MUMPS 9.0 s) |
 | `defaultTangentOperator` = Elastic / Secant / ConsistentTangent | 13.4 / 13.8 / 13.6 s on `law2-jc` — no effect |
 | `OMP_NUM_THREADS` 1 / 2 / 4 / 6 / 8 | 8.65 / 8.61 / 8.67 / 8.80 / 8.72 s on `dogbone-tet4` — no scaling |
 | PETSc `-fieldsplit_u_ksp_type gmres -fieldsplit_u_pc_type ilu` | solver does not converge (fails during the first increment) |

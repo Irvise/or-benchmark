@@ -116,7 +116,13 @@ def run_case(case):
                                                "component": l["component"],
                                                "value": f"load_{i}"}})
 
-    ps.setModel(manta.Model("ImplicitMechanics", ps, bricks=bricks))
+    model_parameters = {"bricks": bricks}
+    if case.get("solver"):
+        # e.g. {"Newton": {"maximumNumberOfIterations": 25, ...}}
+        model_parameters["nonlinearSolver"] = case["solver"]
+    if case.get("linearSolver"):
+        model_parameters["linearSolver"] = case["linearSolver"]
+    ps.setModel(manta.Model("ImplicitMechanics", ps, **model_parameters))
 
     for name, value in material.get("properties", {}).items():
         ps.addProperty("Constant", material=domain, name=name, value=value)
