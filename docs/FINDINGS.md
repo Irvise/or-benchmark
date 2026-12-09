@@ -100,13 +100,23 @@ Newton iterations converge much less easily under extreme deformation.
 | cyclic (load-unload-reload) | JCRK | 0.36 % |
 | rate-fast (5 % in 1 ms) | JCRK | 0.50 % |
 | rate-slow (5 % in 0.2 s) | JCRK | 0.00 % |
+| damage (0.6 % strain, d ≈ 0.33) | IsotropicDamageHooke | 0.00 % |
 | ortho-elastic (2 % shear) | OrthoHooke | 0.27 % |
+| ortho-plastic (2 % shear) | Hill48 | 0.00 % |
 
 The cyclic case uses a piecewise-linear loading (`points` in the case JSON),
 which is reproduced as a multi-point Radioss `FUNCT`. The orthotropic case
 needed two harness features: the `RotationMatrixToMaterialFrame` loading
 (`material.rotationMatrix`, identity here) and a `/PROP/TYPE6` deck; the
 generator now copies non-`/PROP/SOLID` property cards verbatim.
+
+The damage case uses the generic-interface behaviour already provided by
+`or_test` (`IsotropicDamageHookeORGeneric.mfront`, same law as the
+OpenRadioss build). The loading is limited to 0.6 % strain so the damage
+reaches ≈ 0.33 and the element is not deleted (Manta's frontend has no element
+deletion); the softening response matches to 0.00 %. The orthotropic Hill48
+law bakes its elastic constants and Hill tensor (no material properties) and
+needs the identity rotation matrix.
 
 Note on the orthotropic library: `OrthoHooke.mfront` declares
 `@Library OrthoHooke`, so MFront prefixes the exported symbols

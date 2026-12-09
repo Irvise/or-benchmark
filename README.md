@@ -211,6 +211,23 @@ These were found while building the suite and are relevant when extending it:
   `undefined symbol: H5Pset_fapl_mpio`. `env.sh` puts the parallel HDF5
   directory first on `LD_LIBRARY_PATH`.
 
+## Case inventory
+
+| family | cases | notes |
+|---|---|---|
+| `single-element/kin` | linear elasticity | regression baseline |
+| `single-element/law44-shear`, `csrk` | Cowper-Symonds, implicit and RK | rate-dependent plasticity |
+| `single-element/law2-jc` | Johnson-Cook (RK) | stiff viscoplasticity |
+| `single-element/cyclic`, `rate-fast`, `rate-slow` | cyclic and rate sweep | piecewise loadings; `rate-slow` is slow tier |
+| `single-element/damage` | isotropic damage (softening) | generic-interface law from or_test |
+| `single-element/ogden-*` | Ogden hyperelasticity, 5 % to 50 % | finite strain |
+| `single-element/ortho-elastic`, `ortho-plastic` | orthotropic elasticity, Hill48 | material frame |
+| `single-element/extreme-s200`, `extreme-x300` | γ = 0.6, λ = 4 + shear | extreme finite strain |
+| `dogbone/tet4` | 10 224 tet4, Cowper-Symonds | structural |
+| `dogbone/tet4-csrk` | same, RungeKutta law | slow tier |
+| `dogbone/tet10` | 10 224 tet10 | Manta limitation (skipped) |
+| `crystal/crystal-bar-ax001` | 1080 hex8, crystal viscoplasticity | Manta limitation (skipped) |
+
 ## Documentation
 
 * `docs/METHODOLOGY.md` — case construction, equivalence rules, stress

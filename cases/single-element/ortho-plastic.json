@@ -1,0 +1,87 @@
+{
+  "name": "ortho-plastic",
+  "mesh": {
+    "type": "grid",
+    "numberOfElements": [
+      1,
+      1,
+      1
+    ],
+    "lengths": [
+      10,
+      10,
+      10
+    ]
+  },
+  "material": {
+    "library": "manta/materials/lib/libOrthotropicLinearHardeningOpenRadioss-generic.so",
+    "behavior": "OrthotropicLinearHardeningPlasticity",
+    "properties": {},
+    "rotationMatrix": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "constraints": [
+    {
+      "boundary": "bottom",
+      "component": "UX"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UY"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UZ"
+    },
+    {
+      "boundary": "top",
+      "component": "UY"
+    },
+    {
+      "boundary": "top",
+      "component": "UZ"
+    }
+  ],
+  "loadings": [
+    {
+      "boundary": "top",
+      "component": "UX",
+      "value": 0.2
+    }
+  ],
+  "times": {
+    "tEnd": 0.02,
+    "nIncr": 50
+  },
+  "post": {
+    "field": "Stress"
+  },
+  "radioss": {
+    "ismstr": 1
+  },
+  "compare": true,
+  "note": "Hill48 orthotropic plasticity with linear hardening (or_test single-element/ortho-law), 2% shear, identity material frame.",
+  "opencourant": {
+    "source_dir": "/home/fernando/Build/or_test/tests/single-element/ortho-law",
+    "behaviour": "/home/fernando/Build/or_test/behaviours/OrthotropicLinearHardeningOpenRadioss.mfront",
+    "starter": "ortho_0000.rad",
+    "engine": "ortho_0001.rad",
+    "equivalent_deck": true,
+    "case_file": "single-element/ortho-plastic.json"
+  }
+}

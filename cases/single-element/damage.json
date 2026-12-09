@@ -1,0 +1,70 @@
+{
+  "name": "damage",
+  "mesh": {
+    "type": "grid",
+    "numberOfElements": [
+      1,
+      1,
+      1
+    ],
+    "lengths": [
+      10,
+      10,
+      10
+    ]
+  },
+  "material": {
+    "library": "manta/materials/lib/libIsotropicDamageHookeORGeneric-generic.so",
+    "behavior": "IsotropicDamageHookeOR",
+    "properties": {}
+  },
+  "constraints": [
+    {
+      "boundary": "bottom",
+      "component": "UX"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UY"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UZ"
+    },
+    {
+      "boundary": "top",
+      "component": "UX"
+    },
+    {
+      "boundary": "top",
+      "component": "UY"
+    }
+  ],
+  "loadings": [
+    {
+      "boundary": "top",
+      "component": "UZ",
+      "value": 0.06
+    }
+  ],
+  "times": {
+    "tEnd": 0.001,
+    "nIncr": 100
+  },
+  "post": {
+    "field": "Stress"
+  },
+  "radioss": {
+    "ismstr": 1
+  },
+  "compare": true,
+  "note": "Isotropic damage with linear softening (or_test single-element/damage, generic-interface behaviour), uniaxial strain to 0.6% (damage ~0.33, no element deletion).",
+  "opencourant": {
+    "source_dir": "/home/fernando/Build/or_test/tests/single-element/damage",
+    "behaviour": "/home/fernando/Build/or_test/behaviours/IsotropicDamageHookeORGeneric.mfront",
+    "starter": "dmg_0000.rad",
+    "engine": "dmg_0001.rad",
+    "equivalent_deck": true,
+    "case_file": "single-element/damage.json"
+  }
+}

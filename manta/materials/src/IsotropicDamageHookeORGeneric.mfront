@@ -1,0 +1,40 @@
+@DSL Implicit;
+@Behaviour IsotropicDamageHookeOR;
+@Author irvise;
+@Date 2026;
+// keep the law's own hydrostatic stress: the default native-style
+// density-pressure replacement would override the damaged
+// compressibility with an undamaged bulk modulus
+@OpenRadiossVolumetricCorrection[OpenRadioss] behaviour;
+@ModellingHypothesis Tridimensional;
+@Description {"Isotropic damage Hooke law for the OpenRadioss damage-coupling test: the StandardElastoViscoPlasticity brick IsotropicDamage stress potential (the native MFront damage mechanism). The d state variable carries the Damage glossary, so the interface failure wiring deletes the element when d reaches one. Damage driven internally by the von Mises equivalent strain: zero below e0, linear ramp to one at ef. Stress is the degraded Hooke stress (1-d) C:eps. E 70000 MPa, nu 0.3, e0 0.004, ef 0.01."};
+
+@Epsilon 1e-14;
+@Theta 1;
+
+@Brick StandardElastoViscoPlasticity{
+  stress_potential : IsotropicDamage{
+    young_modulus : 70000,
+    poisson_ratio : 0.3
+  }
+};
+
+@Parameter strain e0 = 0.004;
+@Parameter strain ef = 0.01;
+
+@LocalVariable real di;
+
+@InitLocalVariables{
+  di = real{};
+}
+
+@Integrator{
+  // strain-driven damage target (von Mises equivalent strain)
+  const auto etot = eto + deto;
+  const auto ee = sqrt((2. / 3.) * (etot | etot));
+  di = ee <= e0 ? real(0)
+                : (ee >= ef ? real(1) : (ee - e0) / (ef - e0));
+  // drive the brick's damage to the target (same pattern as the TFEL
+  // test example IsotropicDamageHookeLaw, with an internal driver)
+  fd = d + dd - di;
+}
