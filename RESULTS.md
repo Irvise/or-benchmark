@@ -84,6 +84,26 @@ output is converted to Cauchy (`σ = P Fᵀ/J`).
 | dogbone-tet4-csrk | 413.66 / 414.11 MPa | **0.30 %** (corr. 0.9986) | 442.1 / 442.9 |
 | rate-slow | 327.000 / 327.001 MPa | **0.00 %** | 25625 / 25625 |
 
+## Performance regressions
+
+`docs/PERFORMANCE.md` has the measurements. In short:
+
+* **RungeKutta laws** (`law2-jc`, `cyclic`, `rate-fast`, `rate-slow`,
+  `dogbone-tet4-csrk`): the cost is inside the law's own rate-form integration,
+  independent of `nIncr` (10 → 200 give the same time for `law2-jc`), and grows
+  with the simulated time span. Manta needs ~13-41 Newton iterations per
+  increment, each re-integrating the RK law, while OpenCourant calls it once
+  per explicit cycle with no Newton. `defaultTangentOperator` (Elastic,
+  Secant, Consistent) makes no difference.
+* **Structural case** (`dogbone-tet4`): ~13 Newton iterations per increment,
+  each with an assembly and a MUMPS factorization of 7 110 dofs (the elastic
+  variant, one solve per increment, takes 1.7 s of the 9 s). `OMP_NUM_THREADS`
+  gives no speedup (MUMPS is built without OpenMP/ScaLAPACK); an iterative
+  PETSc solver does not converge and MUMPS ordering options change nothing.
+
+No setup-file option changes the picture materially; the difference is the
+implicit-direct versus explicit algorithm.
+
 ## Investigation: the initial 42 % difference on `ogden-comp-50`
 
 The first version of the suite reported a 42 % von Mises difference on the

@@ -38,7 +38,8 @@ the comparison isolates the law + solver cost.
 ├── run_benchmark.py        runs everything and prints the summary table
 ├── docs/
 │   ├── METHODOLOGY.md      how cases are built and compared, and why
-│   └── FINDINGS.md         detailed findings with evidence
+│   ├── FINDINGS.md         detailed findings with evidence
+│   └── PERFORMANCE.md      where Manta spends its time on the slow cases
 └── results/                outputs (git-ignored)
 ```
 
@@ -214,6 +215,8 @@ These were found while building the suite and are relevant when extending it:
 
 * `docs/METHODOLOGY.md` — case construction, equivalence rules, stress
   conventions, timing definition, execution model, how to add a case.
+* `docs/PERFORMANCE.md` — measurements behind the performance column and the
+  diagnosis of the cases where Manta is much slower.
 * `docs/FINDINGS.md` — every finding with the evidence behind it: the
   OpenRadioss hydrostatic `1/J` factor, rate-dependent law differences, extreme
   finite strain, the tet10 and single-crystal limitations, the harness bugs
