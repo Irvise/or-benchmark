@@ -1,0 +1,70 @@
+{
+  "name": "extreme-s200",
+  "mesh": {
+    "type": "grid",
+    "numberOfElements": [
+      1,
+      1,
+      1
+    ],
+    "lengths": [
+      10,
+      10,
+      10
+    ]
+  },
+  "material": {
+    "library": "manta/materials/lib/libCowperSymondsPlasticity-generic.so",
+    "behavior": "CowperSymondsPlasticity",
+    "properties": {}
+  },
+  "constraints": [
+    {
+      "boundary": "bottom",
+      "component": "UX"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UY"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UZ"
+    },
+    {
+      "boundary": "top",
+      "component": "UY"
+    },
+    {
+      "boundary": "top",
+      "component": "UZ"
+    }
+  ],
+  "loadings": [
+    {
+      "boundary": "top",
+      "component": "UX",
+      "value": 6.0
+    }
+  ],
+  "times": {
+    "tEnd": 0.001,
+    "nIncr": 50
+  },
+  "post": {
+    "field": "Stress"
+  },
+  "radioss": {
+    "ismstr": 1
+  },
+  "compare": true,
+  "note": "Extreme shear (gamma=0.6), from or_test single-element/extreme/s200.",
+  "opencourant": {
+    "source_dir": "/home/fernando/Build/or_test/tests/single-element/extreme",
+    "behaviour": "/home/fernando/Build/or_test/behaviours/CowperSymondsPlasticity.mfront",
+    "starter": "mfront_s200_0000.rad",
+    "engine": "mfront_s200_0001.rad",
+    "equivalent_deck": true,
+    "case_file": "single-element/extreme-s200.json"
+  }
+}

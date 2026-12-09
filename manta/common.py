@@ -106,6 +106,13 @@ def run_case(case):
     ps.addLoading("ConstantUniformScalar", material=domain, name="Temperature",
                   value=material.get("temperature", 293.15))
 
+    # Behaviours designed for an oriented material frame (e.g. single-crystal
+    # laws) declare a RotationMatrixToMaterialFrame dependency.
+    rotation = material.get("rotationMatrix")
+    if rotation:
+        ps.addLoading("ConstantUniform", material=domain,
+                      name="RotationMatrixToMaterialFrame", value=rotation)
+
     t_end = case["times"]["tEnd"]
     for i, l in enumerate(case.get("loadings", [])):
         value = l["value"]

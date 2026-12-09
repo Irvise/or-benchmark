@@ -31,8 +31,11 @@ kinematically determined, homogeneous boundary-value problem.
 | ogden-comp-20 | 1 hex8, 20 % compression | 0.189 | 0.15 | 1.26x (+26 %) | 5.05 |
 | ogden-comp-50 | 1 hex8, 50 % compression | 0.185 | 0.21 | 0.88x (−12 %) | 5.01 |
 | ogden-tens-50 | 1 hex8, λ = 1.5 | 0.186 | 0.13 | 1.43x (+43 %) | 4.91 |
+| extreme-s200 | 1 hex8, shear γ = 0.6 | 0.093 | 0.10 | 0.93x (−7 %) | 3.58 |
+| extreme-x300 | 1 hex8, λ = 4 tension + shear | 0.537 | 0.10 | 5.37x (+437 %) | 3.27 |
 | dogbone-tet4 | 10 224 tet4, Cowper-Symonds | 8.65 | 2.00 | 4.32x (+332 %) | 5.57 |
 | dogbone-tet10 | 10 224 tet10 | not solvable | 7.38 | – | 11.03 |
+| crystal-bar-ax001 | 1080 hex8, crystal viscoplasticity | not solvable | 1.91 | – | – |
 
 **perf M/OC** is the Manta simulation time divided by the OpenCourant engine
 time (the generated column in `run_benchmark.py`); positive differences mean
@@ -61,6 +64,8 @@ output is converted to Cauchy (`σ = P Fᵀ/J`).
 | ogden-comp-20 | 0.2953 / 0.2953 MPa | **0.00 %** | −52.08 / −41.67 |
 | ogden-comp-50 | 43.1140 / 43.1141 MPa | **0.00 %** | −208.33 / −104.17 |
 | ogden-tens-50 (λ = 1.5) | 44.5204 / 44.5203 MPa | **0.00 %** | 69.44 / 104.17 |
+| extreme-s200 (γ = 0.6) | 863.18 / 872.70 MPa | 1.09 % | 45379 / 0 |
+| extreme-x300 (λ = 4) | 1662.88 / 1685.14 MPa | 1.32 % | 512500 / 1537500 |
 | dogbone-tet4 | 407.97 / 408.62 MPa | **0.27 %** (corr. 0.9999) | 442.0 / 442.9 |
 
 ## Investigation: the initial 42 % difference on `ogden-comp-50`
@@ -108,7 +113,21 @@ The effect is invisible at small strain (`J ≈ 1`), which is why the
 small-strain cases agree, and it also explains the small non-zero trace that
 OpenCourant keeps in the shear cases (≈ 51 MPa where Manta gives exactly 0).
 
-### 3. Rate-dependent plastic laws
+### 3. Extreme finite strain
+
+The two `extreme` cases (from `or_test/single-element/extreme`) push the
+small-strain laws far outside their range: 60 % shear and a λ = 4 tension
+combined with 60 % shear. The deviatoric response still agrees to about 1 %
+(1.09 % and 1.32 %), but the hydrostatic difference grows well beyond the
+`1/J` relation seen at moderate strain: the shear case keeps a 45 GPa spurious
+trace in OpenCourant where Manta has exactly zero, and the λ = 4 case has a
+ratio of 1/3 instead of the 1/4 expected from `J`. These are consequences of
+the interface's pressure replacement at extreme strain (and of using
+small-strain laws at 300 % deformation), and they are reported here rather
+than used as a correctness gate. Manta is also slower on these cases
+(5.4x on `x300`) because the Newton iterations do not converge as quickly.
+
+### 4. Rate-dependent plastic laws
 
 After the fix the two Cowper-Symonds cases still differ by 2.2 %
 (`law44-shear`, implicit DSL) and 9.2 % (`csrk`, RungeKutta DSL). These are
@@ -134,6 +153,13 @@ this behaviour. The rate-independent and hyperelastic cases are not affected.
 * **Finite-strain dogbone with Ogden on tet4 (OpenCourant)**: the starter
   cannot estimate a time step for a behaviour without material properties on
   tetrahedra (fixed 1e7 s step, one cycle), so this case was dropped.
+* **crystal-bar-ax001 (Manta)**: the finite-strain single-crystal brick needs
+  its persistent deformation-gradient state variable (`Fe`) initialised to the
+  identity. Manta initialises persistent state variables to zero, and the
+  generic interface has no equivalent of the OpenRadioss wrapper's identity
+  initialisation, so the law fails at the first evaluation. OpenCourant runs
+  the case (1080 bricks, 33 state variables, 12 slip systems). The case is kept
+  in the suite (skipped by default, see `cases/crystal/crystal-bar-ax001.json`).
 * **maxwell**: Manta's `Constant` property only accepts scalars, so
   `GeneralizedMaxwell` (array-valued `ki[Nv]`, `mui[Nv]`, `taui[Nv]`) cannot be
   driven from the frontend without an adapted behaviour.

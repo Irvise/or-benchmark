@@ -1,0 +1,86 @@
+{
+  "name": "crystal-bar-ax001",
+  "mesh": {
+    "type": "file",
+    "file": "meshes/crystal_bar_hexa.msh",
+    "format": "gmsh",
+    "domains": [
+      "domain"
+    ],
+    "nodes": [
+      "left_grip",
+      "right_grip"
+    ]
+  },
+  "material": {
+    "library": "manta/materials/lib/libMericCailletaudSingleCrystal-generic.so",
+    "behavior": "MericCailletaudFiniteStrainSingleCrystalViscoPlasticity",
+    "properties": {},
+    "options": {
+      "defaultTangentOperator": "ConsistentTangent"
+    },
+    "rotationMatrix": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "constraints": [
+    {
+      "boundary": "left_grip",
+      "component": "UX"
+    },
+    {
+      "boundary": "left_grip",
+      "component": "UY"
+    },
+    {
+      "boundary": "left_grip",
+      "component": "UZ"
+    }
+  ],
+  "loadings": [
+    {
+      "boundary": "right_grip",
+      "component": "UX",
+      "value": 2.0
+    }
+  ],
+  "times": {
+    "tEnd": 0.001,
+    "nIncr": 20
+  },
+  "post": {
+    "field": "FirstPiolaKirchhoffStress",
+    "deformationGradient": true
+  },
+  "radioss": {
+    "ismstr": 10
+  },
+  "opencourant": {
+    "source_dir": "/home/fernando/Build/or_test/tests/crystal/dogbone-hexa",
+    "behaviour": "/home/fernando/Build/or_test/behaviours/MericCailletaudSingleCrystal.mfront",
+    "starter": "fcc_ax001_0000.rad",
+    "engine": "fcc_ax001_0001.rad",
+    "equivalent_deck": true,
+    "case_file": "crystal/crystal-bar-ax001.json"
+  },
+  "compare": true,
+  "note": "1080-brick bar, finite-strain FCC single-crystal viscoplasticity (12 slip systems, 33 state variables), pulled 2 mm over 1 ms.",
+  "manta": {
+    "skip": true,
+    "skip_reason": "Manta initialises persistent state variables to zero; the finite-strain single-crystal brick needs its deformation-gradient state (Fe) initialised to the identity. The OpenRadioss interface works around this in its user-law wrapper; the generic interface does not provide such initialisation. OpenCourant runs the case."
+  }
+}

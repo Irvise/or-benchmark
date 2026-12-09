@@ -19,8 +19,9 @@ the comparison isolates the law + solver cost.
 │   ├── build.sh            compiles them with Manta's TFEL into lib/
 │   └── lib/                generated shared libraries (git-ignored)
 ├── cases/
-│   ├── single-element/     homogeneous-deformation law benchmarks
-│   └── dogbone/            structural benchmarks (10 224 tet4)
+│   ├── single-element/     homogeneous-deformation law benchmarks (incl. extreme finite strain)
+│   ├── dogbone/            structural benchmarks (10 224 tet4/tet10)
+│   └── crystal/            finite-strain single-crystal bar (Manta limitation)
 ├── manta/                  Manta side
 │   ├── common.py           case model building + metric extraction
 │   ├── _runner.py          one case per process (see "Constraints" below)
@@ -101,6 +102,8 @@ A case is a JSON file; one file drives both codes:
   from the case's own constraints/loadings (`opencourant/make_deck.py`), so
   both solvers solve the same boundary-value problem. Without it the original
   or_test decks are used verbatim.
+* `material.rotationMatrix` provides the `RotationMatrixToMaterialFrame`
+  loading required by behaviours with a material frame (single-crystal laws).
 * `post.field` is the Manta integration-point field to compare. For
   finite-strain behaviours use `FirstPiolaKirchhoffStress` together with
   `"deformationGradient": true`; `tools/compare.py` converts it to Cauchy
