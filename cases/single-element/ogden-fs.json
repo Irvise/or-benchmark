@@ -1,0 +1,74 @@
+{
+  "name": "ogden-fs",
+  "mesh": {
+    "type": "grid",
+    "numberOfElements": [
+      1,
+      1,
+      1
+    ],
+    "lengths": [
+      10,
+      10,
+      10
+    ]
+  },
+  "material": {
+    "library": "manta/materials/lib/libOgden-generic.so",
+    "behavior": "Ogden",
+    "properties": {},
+    "options": {
+      "defaultTangentOperator": "ConsistentTangent"
+    }
+  },
+  "constraints": [
+    {
+      "boundary": "bottom",
+      "component": "UX"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UY"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UZ"
+    },
+    {
+      "boundary": "top",
+      "component": "UX"
+    },
+    {
+      "boundary": "top",
+      "component": "UY"
+    }
+  ],
+  "loadings": [
+    {
+      "boundary": "top",
+      "component": "UZ",
+      "value": 0.5
+    }
+  ],
+  "times": {
+    "tEnd": 0.05,
+    "nIncr": 100
+  },
+  "post": {
+    "field": "FirstPiolaKirchhoffStress",
+    "deformationGradient": true
+  },
+  "opencourant": {
+    "source_dir": "/home/fernando/Build/or_test/tests/single-element/ogden-fs",
+    "behaviour": "/home/fernando/Build/or_test/behaviours/Ogden.mfront",
+    "starter": "mfront_0000.rad",
+    "engine": "mfront_0001.rad",
+    "equivalent_deck": true,
+    "case_file": "single-element/ogden-fs.json"
+  },
+  "compare": true,
+  "note": "Kinematically determined homogeneous deformation: the driven face is also fixed in the non-driven directions, so both codes must reproduce the same uniform strain/stress.",
+  "radioss": {
+    "ismstr": 10
+  }
+}

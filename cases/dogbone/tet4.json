@@ -1,0 +1,60 @@
+{
+  "name": "dogbone-tet4",
+  "mesh": {
+    "type": "file",
+    "file": "meshes/dogbone_tet4.msh",
+    "format": "gmsh",
+    "domains": [
+      "domain"
+    ],
+    "nodes": [
+      "left_grip",
+      "right_grip"
+    ]
+  },
+  "material": {
+    "library": "manta/materials/lib/libCowperSymondsPlasticity-generic.so",
+    "behavior": "CowperSymondsPlasticity",
+    "properties": {}
+  },
+  "constraints": [
+    {
+      "boundary": "left_grip",
+      "component": "UX"
+    },
+    {
+      "boundary": "left_grip",
+      "component": "UY"
+    },
+    {
+      "boundary": "left_grip",
+      "component": "UZ"
+    }
+  ],
+  "loadings": [
+    {
+      "boundary": "right_grip",
+      "component": "UX",
+      "value": 2.0
+    }
+  ],
+  "times": {
+    "tEnd": 0.001,
+    "nIncr": 20
+  },
+  "post": {
+    "field": "Stress"
+  },
+  "opencourant": {
+    "source_dir": "/home/fernando/Build/or_test/tests/dogbone/tet4",
+    "behaviour": "/home/fernando/Build/or_test/behaviours/CowperSymondsPlasticity.mfront",
+    "starter": "mfront_0000.rad",
+    "engine": "mfront_0001.rad",
+    "extra_files": [
+      "dogbone_tet4.rad",
+      "groups.rad"
+    ]
+  },
+  "note": "Same imposed motion on both sides. Radioss fixes every node and moves one; Manta uses homogeneous-deformation BCs because an implicit equilibrium solve needs free dofs.",
+  "compare": true
+}

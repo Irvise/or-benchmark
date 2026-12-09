@@ -1,0 +1,176 @@
+# Manta / MFront vs OpenCourant benchmark suite
+
+Reproducible benchmarks that run the **same MFront behaviours** through two
+solvers — [Manta](https://manta-project.gitlab.io/manta) (implicit FEM, Python
+frontend) and [OpenCourant](https://github.com/OpenRadioss/OpenRadioss) (explicit
+dynamics, through the `or_test` MFront/OpenRadioss interface) — and compare
+run time and final states.
+
+Only MFront material laws are used on both sides (no native Radioss laws), so
+the comparison isolates the law + solver cost.
+
+## Layout
+
+```
+├── lib/env.sh              shared environment (Manta + or_test + TFEL + solver)
+├── activate.sh             (in the parent Manta workspace) runtime environment
+├── materials/
+│   ├── src/*.mfront        behaviour sources (@Interface generic)
+│   ├── build.sh            compiles them with Manta's TFEL into lib/
+│   └── lib/                generated shared libraries (git-ignored)
+├── cases/
+│   ├── single-element/     homogeneous-deformation law benchmarks
+│   └── dogbone/            structural benchmarks (10 224 tet4)
+├── manta/                  Manta side
+│   ├── common.py           case model building + metric extraction
+│   ├── _runner.py          one case per process (see "Constraints" below)
+│   └── run.py              orchestrator (repetitions, medians, results JSON)
+├── opencourant/
+│   ├── make_deck.py        generates Radioss decks with the same BCs as Manta
+│   └── run.py              runs the decks through or_test's run_test.sh
+├── tools/
+│   ├── rad2msh.py          Radioss mesh -> Gmsh 2.2 (with node groups)
+│   ├── make_meshes.sh      regenerates meshes/ from the or_test decks
+│   └── compare.py          final-state comparison (trace, von Mises)
+├── run_benchmark.py        runs everything and prints the summary table
+└── results/                outputs (git-ignored)
+```
+
+## Prerequisites
+
+* A built Manta workspace one level above this directory (`../env.sh`,
+  `../activate.sh`, `../install/`), see the top-level README.
+* A checkout of `or_test` (`../../or_test`) and OpenCourant
+  (`../../OpenCourant`), as used by the project's own test suite.
+* `MFront` (shipped with the Manta Spack install and with or_test's TFEL).
+
+## Usage
+
+```bash
+# build the behaviours (generic interface, for Manta)
+. lib/env.sh
+./materials/build.sh
+
+# regenerated meshes (only needed for the dogbone cases)
+./tools/make_meshes.sh
+
+# everything, 3 repetitions per case
+python3 run_benchmark.py --reps 3
+
+# a single case (much faster while developing)
+python3 manta/run.py cases/single-element/law44-shear.json --reps 1
+python3 opencourant/run.py cases/single-element/law44-shear.json
+python3 tools/compare.py results/oc/law44-shear/final.vtk results/law44-shear.npz
+```
+
+`run_benchmark.py` writes `results/summary.json` and prints a table with the
+Manta simulation time, the OpenCourant engine time, and (where the case is
+comparable) the median relative difference of the von Mises stress.
+
+## Case definition
+
+A case is a JSON file; one file drives both codes:
+
+```json
+{
+  "name": "law44-shear",
+  "mesh": {"type": "grid", "numberOfElements": [1,1,1], "lengths": [10,10,10]},
+  "material": {
+    "library": "materials/lib/libCowperSymondsPlasticity-generic.so",
+    "behavior": "CowperSymondsPlasticity",
+    "properties": {},
+    "options": {}
+  },
+  "constraints": [{"boundary": "bottom", "component": "UX"}, ...],
+  "loadings":    [{"boundary": "top", "component": "UX", "value": 0.2}],
+  "times": {"tEnd": 0.02, "nIncr": 100},
+  "post": {"field": "Stress"},
+  "radioss": {"ismstr": 1},
+  "opencourant": { "source_dir": ..., "behaviour": ..., "starter": ...,
+                   "engine": ..., "equivalent_deck": true,
+                   "case_file": "single-element/law44-shear.json" }
+}
+```
+
+* `mesh.type = "grid"` builds an in-memory hex8 cube (no mesh I/O); `"file"`
+  reads a Gmsh mesh and optional node groups.
+* `opencourant.equivalent_deck = true` generates a Radioss starter/engine pair
+  from the case's own constraints/loadings (`opencourant/make_deck.py`), so
+  both solvers solve the same boundary-value problem. Without it the original
+  or_test decks are used verbatim.
+* `post.field` is the Manta integration-point field to compare. For
+  finite-strain behaviours use `FirstPiolaKirchhoffStress` together with
+  `"deformationGradient": true`; `tools/compare.py` converts it to Cauchy
+  (`σ = P Fᵀ/J`) before comparing with Radioss's Cauchy output.
+
+## Test-design notes
+
+### Single-element cases: kinematically determined deformation
+
+The original or_test single-element decks fix *every* node and then move a
+single node. An explicit code can integrate that, but an implicit equilibrium
+solve has no free degree of freedom left. More importantly, leaving the lateral
+faces free makes the problem ill-posed for a comparison: the driven face can
+both shear *and* tilt rigidly, and the two codes may converge to different
+branches.
+
+The single-element cases therefore impose a **kinematically determined
+homogeneous deformation**: the driven face is also fixed in the non-driven
+directions, so the strain field is uniform and both codes must reproduce the
+same stress. The generated Radioss deck uses exactly the same BCs.
+
+The ramp is chosen slow compared with the wave transit time so that the
+explicit run is quasi-static (e.g. 0.2 mm over 20 ms on a 10 mm element).
+
+### Comparison is restricted to comparable cases
+
+`"compare": true` is set only where both sides solve the same problem. For the
+small-strain structural dogbone the original deck already matches; for the
+single-element cases the equivalent deck is generated.
+
+## Constraints and known issues
+
+These were found while building the suite and are relevant when extending it:
+
+* **One `PhysicalSystem` per process.** Building two in one interpreter
+  corrupts the heap and crashes later (sometimes as a bogus
+  `RuntimeError: dictionary changed size during iteration`). `manta/_runner.py`
+  runs exactly one case per process.
+* **C++ static destructors can crash at shutdown** in this Manta build (after
+  all results are produced). The runner ends with `os._exit(0)`; the harness
+  treats a nonzero exit as fatal only if no result was printed.
+* **VTKExport can corrupt the process** for hex8/Grid meshes. The benchmark
+  therefore reads fields through the API
+  (`StateManager.getIPField(...).toNumPy()`) instead of exporting VTK.
+* **tet10 implicit mechanics is not usable in this Manta build**: the tet10
+  dogbone fails in the linear solve (MUMPS `FACTOR_OUTMEMORY`, SuperLU
+  zero-pivot, across quadratures). Manta has no implicit-mechanics test using
+  tet10, and the default `tet5` rule has a negative weight. The case is kept in
+  the suite to document the failure and is reported as `failed`.
+* **Manta's `Constant` property only accepts scalars**, so behaviours with
+  array-valued material properties (e.g. `GeneralizedMaxwell`'s `ki[Nv]`) cannot
+  be driven from the frontend without an adapted behaviour.
+* **Finite-strain dogbone with Ogden on tet4**: the OpenRadioss starter cannot
+  estimate a time step for a behaviour without material properties on
+  tetrahedra (it reports a fixed 1e7 s step and completes one cycle), so this
+  case was dropped. The single-element hexa finite-strain cases work.
+* **The installed `share/manta/env.sh`** dereferences `$PYTHONPATH`
+  unconditionally (breaks `set -u`) and needs Spack on `PATH`; `activate.sh`
+  provides the defaults and silences it.
+* **The Gmsh reader crashes** (`segfault`) when `partitionMethod` is not given:
+  `read_and_partition.cpp` tests `formatOpt` instead of `partitionMethodOpt`
+  before dereferencing. Always pass `partitionMethod` in the mesh dictionary.
+* **MED/HDF5 runtime**: MED is linked against Spack's parallel HDF5; the
+  installed environment does not export its library directory and the system
+  serial HDF5 has the same SONAME, so `import manta` can fail with
+  `undefined symbol: H5Pset_fapl_mpio`. `env.sh` puts the parallel HDF5
+  directory first on `LD_LIBRARY_PATH`.
+
+## Provenance and license
+
+The benchmark scripts in this repository are released under the MIT license.
+The MFront behaviour sources in `materials/src/` come from the TFEL gallery and
+the `or_test` MFront/OpenRadioss test suite and keep their original licenses
+(TFEL is GPL-compatible; see the upstream files). The Radioss decks are read
+from an `or_test` checkout at run time; the generated decks, meshes and stress
+arrays under `results/` are derived data and are not committed.

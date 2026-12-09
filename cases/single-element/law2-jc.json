@@ -1,0 +1,74 @@
+{
+  "name": "law2-jc",
+  "mesh": {
+    "type": "grid",
+    "numberOfElements": [
+      1,
+      1,
+      1
+    ],
+    "lengths": [
+      10,
+      10,
+      10
+    ]
+  },
+  "material": {
+    "library": "manta/materials/lib/libJCRK-generic.so",
+    "behavior": "JCRK",
+    "properties": {
+      "YoungModulus": 205000.0,
+      "PoissonRatio": 0.3
+    }
+  },
+  "constraints": [
+    {
+      "boundary": "bottom",
+      "component": "UX"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UY"
+    },
+    {
+      "boundary": "bottom",
+      "component": "UZ"
+    },
+    {
+      "boundary": "top",
+      "component": "UY"
+    }
+  ],
+  "loadings": [
+    {
+      "boundary": "top",
+      "component": "UZ",
+      "value": 0.2
+    },
+    {
+      "boundary": "top",
+      "component": "UX",
+      "value": 0.2
+    }
+  ],
+  "times": {
+    "tEnd": 0.02,
+    "nIncr": 100
+  },
+  "post": {
+    "field": "Stress"
+  },
+  "opencourant": {
+    "source_dir": "/home/fernando/Build/or_test/tests/single-element/law2-jc",
+    "behaviour": "/home/fernando/Build/or_test/behaviours/JCRK.mfront",
+    "starter": "mfront_0000.rad",
+    "engine": "mfront_0001.rad",
+    "equivalent_deck": true,
+    "case_file": "single-element/law2-jc.json"
+  },
+  "compare": true,
+  "note": "Kinematically determined homogeneous deformation: the driven face is also fixed in the non-driven directions, so both codes must reproduce the same uniform strain/stress.",
+  "radioss": {
+    "ismstr": 1
+  }
+}

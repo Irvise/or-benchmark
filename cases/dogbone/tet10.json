@@ -1,0 +1,64 @@
+{
+  "name": "dogbone-tet10",
+  "mesh": {
+    "type": "file",
+    "file": "meshes/dogbone_tet10.msh",
+    "format": "gmsh",
+    "domains": [
+      "domain"
+    ],
+    "nodes": [
+      "left_grip",
+      "right_grip"
+    ]
+  },
+  "material": {
+    "library": "manta/materials/lib/libCowperSymondsPlasticity-generic.so",
+    "behavior": "CowperSymondsPlasticity",
+    "properties": {}
+  },
+  "constraints": [
+    {
+      "boundary": "left_grip",
+      "component": "UX"
+    },
+    {
+      "boundary": "left_grip",
+      "component": "UY"
+    },
+    {
+      "boundary": "left_grip",
+      "component": "UZ"
+    }
+  ],
+  "loadings": [
+    {
+      "boundary": "right_grip",
+      "component": "UX",
+      "value": 2.0
+    }
+  ],
+  "times": {
+    "tEnd": 0.001,
+    "nIncr": 20
+  },
+  "post": {
+    "field": "Stress"
+  },
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "PETSC_OPTIONS": "-mat_mumps_icntl_14 1000"
+  },
+  "note": "Manta's implicit solver fails on this tet10 mesh (MUMPS FACTOR_OUTMEMORY / no converged equilibrium); see RESULTS.md.",
+  "opencourant": {
+    "source_dir": "/home/fernando/Build/or_test/tests/dogbone/tet10",
+    "behaviour": "/home/fernando/Build/or_test/behaviours/CowperSymondsPlasticity.mfront",
+    "starter": "mfront_0000.rad",
+    "engine": "mfront_0001.rad",
+    "extra_files": [
+      "dogbone.rad",
+      "groups.rad"
+    ]
+  },
+  "compare": true
+}

@@ -1,0 +1,63 @@
+@DSL       RungeKutta;
+@Behaviour JCRK;
+@Author    irvise;
+@Algorithm rk54;
+@Date      2026;
+@Interface generic;
+@Epsilon   1.e-10;
+@Description{
+  Johnson-Cook plasticity integrated with Runge-Kutta.
+  The JC rate factor is evaluated explicitly at the current state
+  (no Newton), matching the native Radioss LAW2 approach.
+}
+
+@MaterialProperty stress young;
+young.setGlossaryName("YoungModulus");
+@MaterialProperty real nu;
+nu.setGlossaryName("PoissonRatio");
+
+@Parameter stress ya = 270.;
+@Parameter stress yb = 450.;
+@Parameter real yn = 0.6;
+@Parameter stress jc_c = 0.10;
+@Parameter strainrate jc_dp0 = 1.0;
+
+@LocalVar real lambda;
+@LocalVar real mu;
+
+@StateVar real p;
+@StateVar Stensor evp;
+
+@InitLocalVars{
+  lambda = computeLambda(young,nu);
+  mu = computeMu(young,nu);
+}
+
+@ComputeStress{
+  sig = lambda*trace(eel)*Stensor::Id()+2*mu*eel;
+}
+
+@PredictionOperator{
+  Dt=lambda*Stensor4::IxI()+2*mu*Stensor4::Id();
+}
+
+@IsTangentOperatorSymmetric true;
+@TangentOperator{
+  Dt=lambda*Stensor4::IxI()+2*mu*Stensor4::Id();
+}
+
+@Derivative{
+  constexpr const real cste = real{3}/real{2};
+  sig = lambda*trace(eel)*Stensor::Id()+2*mu*eel;
+  const auto seq = sigmaeq(sig);
+  const auto sigy = ya + yb*pow(p, yn);
+  real dpr = 0;
+  Stensor n(0.);
+  if (seq > sigy) {
+    dpr = jc_dp0 * exp((seq/sigy - 1)/jc_c);
+    n = cste*deviator(sig)/seq;
+  }
+  dp   = dpr;
+  devp = dpr*n;
+  deel = deto - devp;
+}

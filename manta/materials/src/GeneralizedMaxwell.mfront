@@ -1,0 +1,52 @@
+@DSL       Implicit;
+@Behaviour GeneralizedMaxwell;
+@Author    Benoît Bary;
+@Date      8/10/2014;
+@Interface generic;
+@Description{
+  "Generalised Maxwell law"
+}
+@Epsilon 1.e-12;
+
+@IntegerConstant Nv = 3;
+
+@MaterialProperty stress k0;
+k0.setGlossaryName("BulkModulus");
+@MaterialProperty stress mu0;
+mu0.setGlossaryName("ShearModulus");
+
+@MaterialProperty stress ki[Nv];
+ki.setEntryName("ViscoelasticBulkModulus");
+@MaterialProperty stress mui[Nv];
+mui.setEntryName("ViscoelasticShearModulus");
+@MaterialProperty real taui[Nv];
+taui.setEntryName("TimeScale");
+
+@StateVariable StressStensor sej[Nv];
+sej.setEntryName("ViscoelasticStress");
+
+@LocalVariable stress l0;
+@LocalVariable stress d[2];
+
+@InitLocalVariables{
+  l0 = k0-2*mu0/3;
+}
+
+@Integrator{
+  const auto id = Stensor::Id();
+  const auto e = eto+deto;
+  d   = {l0,2*mu0};
+  sig = d[0]*trace(e)*id+d[1]*e;
+  if(dt>0){
+    for(unsigned short i=0;i!=Nv;++i){
+      const auto edt = exp(-dt/taui[i]);
+      const auto c   =  taui[i]*(1-edt)/dt;
+      const auto c1  =    ki[i]*c;
+      const auto c2  = 2*mui[i]*c;
+      const auto pj  = trace(sej[i])*edt/3+c1*trace(deto);
+      d[0] += c1-c2/3;
+      d[1] += c2;
+      sig += d[0]*trace(e)*id+d[1]*e-pj*id-sej[i]*(1-edt);
+    }
+  }
+}

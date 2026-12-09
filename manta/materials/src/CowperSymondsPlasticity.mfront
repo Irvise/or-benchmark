@@ -1,0 +1,70 @@
+@DSL Implicit;
+@Behaviour CowperSymondsPlasticity;
+@Author irvise;
+@Date 2026;
+@Description{
+  Equivalent of Radioss /MAT/LAW44 (COWPER): von Mises plasticity
+  with a + b * ep^n isotropic hardening and Cowper-Symonds rate
+  dependence based on the equivalent plastic strain rate
+  (Radioss card field VP=1).
+}
+@Interface generic;
+@Epsilon 1.e-10;
+@Theta 1;
+
+@Parameter stress ya = 180.;
+ya.setGlossaryName("YieldStress");
+@Parameter stress yb = 450.;
+
+@Parameter real yn = 0.5;
+
+// Cowper-Symonds: factor = 1 + (ep_dot / c)^(1/p)
+@Parameter strainrate cs_c = 400.;
+@Parameter real cs_p = 5.;
+
+@Brick StandardElastoViscoPlasticity{
+  stress_potential : "Hooke" {young_modulus : 205000,
+                              poisson_ratio : 0.3},
+  inelastic_flow : "Plastic" {
+    criterion : "Mises",
+    isotropic_hardening : "StrainRateSensitive" {
+      rate_independent_isotropic_hardening : "Data" {
+        values : {
+          0 : 180.000000,
+          0.001 : 194.230249,
+          0.002 : 200.124612,
+          0.004 : 208.460499,
+          0.006 : 214.856850,
+          0.008 : 220.249224,
+          0.01 : 225.000000,
+          0.015 : 235.113519,
+          0.02 : 243.639610,
+          0.03 : 257.942286,
+          0.04 : 270.000000,
+          0.06 : 290.227038,
+          0.08 : 307.279221,
+          0.1 : 322.302495,
+          0.15 : 354.284251,
+          0.2 : 381.246118,
+          0.3 : 426.475151,
+          0.4 : 464.604989,
+          0.5 : 498.198052,
+          0.6 : 528.568501,
+          0.7 : 556.497012,
+          0.8 : 582.492236,
+          0.9 : 606.907484,
+          1 : 630.000000,
+          1.1 : 651.963982,
+          1.2 : 672.950302,
+          1.3 : 693.078941,
+          1.4 : 712.447180,
+          1.5 : 731.135192,
+          1.6 : 749.209979
+        }
+      },
+      rate_sensitivity_factor : "CowperSymonds" {dp0 : "cs_c",
+                                                  n : "1 / cs_p",
+                                                  Rs_eps : 0.5}
+    }
+  }
+};

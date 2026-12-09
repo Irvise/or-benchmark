@@ -1,0 +1,63 @@
+@DSL       RungeKutta;
+@Behaviour CSRK;
+@Author    irvise;
+@Algorithm rk54;
+@Date      2026;
+@Interface generic;
+@Description{
+  Cowper-Symonds viscoplasticity (native LAW44-equivalent, VP=1):
+  von Mises criterion, tabulated rate-independent hardening (a + b*p^n
+  sampled on the geometric grid) and the Cowper-Symonds overstress
+  rate form dpr = cs_c*(seq/sigy - 1)^cs_p evaluated explicitly at the
+  current state (no Newton). Integrated with RK2.
+}
+@MaterialProperty stress young;
+young.setGlossaryName("YoungModulus");
+@MaterialProperty real nu;
+nu.setGlossaryName("PoissonRatio");
+
+@Parameter stress ya = 180.;
+@Parameter stress yb = 450.;
+@Parameter real yn = 0.5;
+@Parameter real cs_c = 400.;
+@Parameter real cs_p = 5.;
+
+@LocalVar real lambda;
+@LocalVar real mu;
+
+@StateVar real p;
+@StateVar Stensor evp;
+
+@InitLocalVars{
+  lambda = computeLambda(young,nu);
+  mu = computeMu(young,nu);
+}
+
+@ComputeStress{
+  sig = lambda*trace(eel)*Stensor::Id()+2*mu*eel;
+}
+
+@PredictionOperator{
+  Dt=lambda*Stensor4::IxI()+2*mu*Stensor4::Id();
+}
+
+@IsTangentOperatorSymmetric true;
+@TangentOperator{
+  Dt=lambda*Stensor4::IxI()+2*mu*Stensor4::Id();
+}
+
+@Derivative{
+  constexpr const real cste = real{3}/real{2};
+  sig = lambda*trace(eel)*Stensor::Id()+2*mu*eel;
+  const auto seq = sigmaeq(sig);
+  const auto sigy = (ya + yb*pow(max(p, real(0)), yn));
+  real dpr = 0;
+  Stensor n(0.);
+  if (seq > sigy) {
+    dpr = cs_c * pow(seq/sigy - 1, cs_p);
+    n = cste*deviator(sig)/seq;
+  }
+  dp   = dpr;
+  devp = dpr*n;
+  deel = deto - devp;
+}

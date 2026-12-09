@@ -1,0 +1,9 @@
+# build artefacts
+manta/materials/lib/
+manta/materials/.build/
+meshes/
+results/
+*.so
+targets.lst
+__pycache__/
+*.pyc
