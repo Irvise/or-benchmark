@@ -34,6 +34,9 @@ the comparison isolates the law + solver cost.
 │   ├── make_meshes.sh      regenerates meshes/ from the or_test decks
 │   └── compare.py          final-state comparison (trace, von Mises)
 ├── run_benchmark.py        runs everything and prints the summary table
+├── docs/
+│   ├── METHODOLOGY.md      how cases are built and compared, and why
+│   └── FINDINGS.md         detailed findings with evidence
 └── results/                outputs (git-ignored)
 ```
 
@@ -174,6 +177,15 @@ These were found while building the suite and are relevant when extending it:
   serial HDF5 has the same SONAME, so `import manta` can fail with
   `undefined symbol: H5Pset_fapl_mpio`. `env.sh` puts the parallel HDF5
   directory first on `LD_LIBRARY_PATH`.
+
+## Documentation
+
+* `docs/METHODOLOGY.md` — case construction, equivalence rules, stress
+  conventions, timing definition, execution model, how to add a case.
+* `docs/FINDINGS.md` — every finding with the evidence behind it: the
+  OpenRadioss hydrostatic `1/J` factor, rate-dependent law differences, extreme
+  finite strain, the tet10 and single-crystal limitations, the harness bugs
+  that were fixed, and the Manta build/runtime issues.
 
 ## Provenance and license
 
