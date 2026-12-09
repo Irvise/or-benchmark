@@ -64,8 +64,11 @@ python3 tools/compare.py results/oc/law44-shear/final.vtk results/law44-shear.np
 ```
 
 `run_benchmark.py` writes `results/summary.json` and prints a table with the
-Manta simulation time, the OpenCourant engine time, and (where the case is
-comparable) the median relative difference of the von Mises stress.
+Manta simulation time, the OpenCourant engine time, the **performance ratio**
+(Manta / OpenCourant, and its relative difference) and, where the case is
+comparable, the median relative difference of the von Mises stress.
+`--summary-only` regenerates `summary.json` and the table from existing
+results without running anything.
 
 ## Case definition
 

@@ -21,18 +21,25 @@ kinematically determined, homogeneous boundary-value problem.
 
 ## Timings
 
-| case | model | Manta (s) | OC engine (s) | OC wall (s) |
-|---|---|---|---|---|
-| kin | 1 hex8, elastic | 0.014 | 0.03 | 3.06 |
-| law44-shear | 1 hex8, Cowper-Symonds | 0.184 | 1.23 | 4.54 |
-| csrk | 1 hex8, Cowper-Symonds (rk) | 0.187 | 1.22 | 4.32 |
-| law2-jc | 1 hex8, Johnson-Cook (rk) | 13.35 | 2.06 | 5.17 |
-| ogden-fs | 1 hex8, 5 % hyperelastic | 0.185 | 0.13 | 4.78 |
-| ogden-comp-20 | 1 hex8, 20 % compression | 0.183 | 0.14 | 4.78 |
-| ogden-comp-50 | 1 hex8, 50 % compression | 0.184 | 0.21 | 4.82 |
-| ogden-tens-50 | 1 hex8, λ = 1.5 | 0.184 | 0.13 | 4.84 |
-| dogbone-tet4 | 10 224 tet4, Cowper-Symonds | 8.71 | 1.89 | 5.26 |
-| dogbone-tet10 | 10 224 tet10 | not solvable | 6.98 | 10.39 |
+| case | model | Manta (s) | OC engine (s) | perf M/OC | OC wall (s) |
+|---|---|---|---|---|---|
+| kin | 1 hex8, elastic | 0.014 | 0.03 | 0.47x (−53 %) | 3.06 |
+| law44-shear | 1 hex8, Cowper-Symonds | 0.184 | 1.23 | 0.15x (−85 %) | 4.54 |
+| csrk | 1 hex8, Cowper-Symonds (rk) | 0.187 | 1.22 | 0.15x (−85 %) | 4.32 |
+| law2-jc | 1 hex8, Johnson-Cook (rk) | 13.35 | 2.06 | 6.48x (+548 %) | 5.17 |
+| ogden-fs | 1 hex8, 5 % hyperelastic | 0.185 | 0.13 | 1.42x (+42 %) | 4.78 |
+| ogden-comp-20 | 1 hex8, 20 % compression | 0.183 | 0.14 | 1.31x (+31 %) | 4.78 |
+| ogden-comp-50 | 1 hex8, 50 % compression | 0.184 | 0.21 | 0.88x (−12 %) | 4.82 |
+| ogden-tens-50 | 1 hex8, λ = 1.5 | 0.184 | 0.13 | 1.41x (+41 %) | 4.84 |
+| dogbone-tet4 | 10 224 tet4, Cowper-Symonds | 8.71 | 1.89 | 4.61x (+361 %) | 5.26 |
+| dogbone-tet10 | 10 224 tet10 | not solvable | 6.98 | – | 10.39 |
+
+**perf M/OC** is the Manta simulation time divided by the OpenCourant engine
+time (the generated column in `run_benchmark.py`); positive differences mean
+Manta is slower. It compares the cost of running the same case, not the
+efficiency of the two algorithms: an explicit run performs very many cheap
+cycles while an implicit run performs a few expensive increments, so a single
+ratio should be read together with the model and the number of steps.
 
 OpenCourant "engine" is the Radioss `ELAPSED TIME`; "wall" additionally
 includes the behaviour and user-library builds, the starter and bookkeeping
