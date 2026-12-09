@@ -40,6 +40,9 @@ same case, not the efficiency of the two algorithms (see
 `docs/PERFORMANCE.md`). The `OC wall` column (behaviour build + starter +
 bookkeeping, roughly 4-6 s per case) is in `results/summary.json`.
 
+**Aggregate (default tier, 16 measured cases):** Manta is faster in **7** and
+slower in **9**; the geometric-mean `perf M/OC` is **0.70×**.
+
 ## Slow tier (`--slow`)
 
 | case | model | Manta (s) | OC engine (s) | perf | diff |
@@ -49,7 +52,8 @@ bookkeeping, roughly 4-6 s per case) is in `results/summary.json`.
 
 These take minutes in Manta because the RungeKutta law integrates over a long
 physical time (or over 10 224 elements). They are the strongest law-cost
-measurements.
+measurements. Slow-tier numbers are **single runs** (`--slow`, `--reps 1`)
+because three repetitions would take tens of minutes.
 
 ## Interpretation
 
@@ -69,6 +73,14 @@ measurements.
 * Two cases cannot run in Manta and are kept (skipped) to document the
   limitations: tet10 implicit mechanics (section D) and finite-strain
   single-crystal laws (section E).
-* Performance: Manta is faster for the single-element implicit cases, while
-  RungeKutta laws and the structural dogbone are slower; the reasons and the
-  setup options tried are in `docs/PERFORMANCE.md`.
+* Performance (details in `docs/PERFORMANCE.md`): Manta is faster where an
+  implicit solve is cheap (kin 0.34×, single-element plasticity 0.14–0.15×,
+  orthotropic cases 0.01–0.06×, 50 % compression 0.76×). It is slower for two
+  distinct reasons: **RungeKutta laws** (`law2-jc` 5.9×, `cyclic` 2.9×,
+  `rate-fast` 1.9×, `rate-slow` 5.0×, `dogbone-tet4-csrk` 239×) are dominated
+  by the law's own rate-form integration (independent of `nIncr`), and the
+  **structural dogbone** (2.46×) is dominated by ~13 Newton iterations per
+  increment, each with an assembly and a MUMPS factorization. No setup option
+  changed this materially; the exception was reducing the dogbone from 20 to
+  10 increments (converged: 0.04 % difference), which took it from 4.7× to
+  2.46×.

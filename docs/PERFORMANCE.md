@@ -1,12 +1,49 @@
 # Performance: where Manta spends its time
 
-This note records the measurements behind the `perf M/OC` column, for the cases
-where Manta is substantially slower than the explicit OpenCourant engine
-(`dogbone-tet4` 4.7x, `law2-jc` 6.5x, `dogbone-tet4-csrk` 239x, `cyclic` 3.4x,
-`rate-fast` 2.0x, `rate-slow` 5.0x, `extreme-x300` 5.8x).
+This note records the measurements behind the `perf M/OC` column and diagnoses
+the cases where Manta is slower than the explicit OpenCourant engine.
 
 All measurements: single process, `OMP_NUM_THREADS=6` unless stated, medians or
 single runs as noted, on the benchmark machine (Ryzen 7 7840HS).
+
+## Current numbers
+
+Default tier, medians of 3 runs (`python3 run_benchmark.py --reps 3`):
+
+| case | Manta (s) | OC engine (s) | perf M/OC |
+|---|---|---|---|
+| kin | 0.014 | 0.04 | 0.34x |
+| law44-shear | 0.193 | 1.42 | 0.14x |
+| csrk | 0.201 | 1.35 | 0.15x |
+| law2-jc | 13.59 | 2.31 | 5.88x |
+| cyclic | 0.232 | 0.08 | 2.89x |
+| rate-fast | 0.189 | 0.10 | 1.89x |
+| damage | 0.148 | 0.14 | 1.06x |
+| ogden-fs | 0.194 | 0.16 | 1.21x |
+| ogden-comp-20 | 0.207 | 0.17 | 1.22x |
+| ogden-comp-50 | 0.197 | 0.26 | 0.76x |
+| ogden-tens-50 | 0.191 | 0.16 | 1.19x |
+| ortho-elastic | 0.026 | 1.90 | 0.01x |
+| ortho-plastic | 0.086 | 1.48 | 0.06x |
+| extreme-s200 | 0.097 | 0.10 | 0.97x |
+| extreme-x300 | 0.553 | 0.11 | 5.03x |
+| dogbone-tet4 | 5.29 | 2.15 | 2.46x |
+
+Slow tier (`--slow`, single run because each case takes minutes):
+
+| case | Manta (s) | OC engine (s) | perf M/OC |
+|---|---|---|---|
+| rate-slow | 87.4 | 17.64 | 4.95x |
+| dogbone-tet4-csrk | 234.0 | 0.98 | 239x |
+
+Aggregate over the 16 measured default cases: Manta is faster in **7** and
+slower in **9**; the geometric-mean ratio is **0.70x**. Manta wins where an
+implicit solve is cheap (single-element elasticity/plasticity, orthotropic
+cases, 50 % compression) and loses on the RungeKutta-law cases and the two
+structural/large-deformation cases.
+
+The rest of this document explains the two loss mechanisms and the setup
+options that were tried.
 
 ## Two different regressions
 
@@ -57,7 +94,9 @@ physical time) needs 87 s versus 18 s.
 ### 2. Structural implicit case: assembly + direct solve per Newton iteration
 
 `dogbone-tet4` (10 224 tet4, 2 370 nodes, 7 110 dofs, Cowper-Symonds implicit
-law):
+law). The numbers below were measured with the original 20 increments; the case
+now uses 10 (see the setup-option table), which halves the time to 5.3 s
+(2.46x):
 
 | variant | time |
 |---|---|
