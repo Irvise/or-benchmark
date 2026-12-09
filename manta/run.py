@@ -65,6 +65,8 @@ def main():
                                   recursive=True))
     if not paths:
         ap.error("give at least one case file or --all")
+    if args.reps < 1:
+        ap.error("--reps must be >= 1")
 
     os.makedirs(args.results, exist_ok=True)
     results = []

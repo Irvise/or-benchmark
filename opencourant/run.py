@@ -48,18 +48,21 @@ def run_case(case, results_dir):
     if oc.get("equivalent_deck"):
         # generate a deck with exactly the Manta boundary conditions
         root = name.replace("-", "_")
-        subprocess.run([os.environ.get("BENCH_PYTHON", sys.executable),
-                        os.path.join(HERE, "make_deck.py"),
-                        os.path.join(os.path.dirname(HERE), "cases",
-                                     oc["case_file"]), work, root],
-                       check=True, capture_output=True)
+        gen = subprocess.run([os.environ.get("BENCH_PYTHON", sys.executable),
+                              os.path.join(HERE, "make_deck.py"),
+                              os.path.join(os.path.dirname(HERE), "cases",
+                                           oc["case_file"]), work, root],
+                             capture_output=True, text=True)
+        if gen.returncode != 0:
+            detail = (gen.stderr or gen.stdout).strip().splitlines()
+            return {"name": name, "status": "failed",
+                    "error": "deck generation failed: " +
+                             (detail[-1] if detail else f"exit {gen.returncode}")}
         oc = dict(oc, starter=f"{root}_0000.rad", engine=f"{root}_0001.rad")
-        case = dict(case, opencourant=oc)
     else:
+        # always refresh: a stale copy would silently benchmark an old deck
         for f in [oc["starter"], oc["engine"], *oc.get("extra_files", [])]:
-            src = os.path.join(oc["source_dir"], f)
-            if not os.path.exists(os.path.join(work, f)):
-                shutil.copy(src, work)
+            shutil.copy(os.path.join(oc["source_dir"], f), work)
     env = dict(os.environ, OR_TEST_ROOT=os.environ["OR_TEST_ROOT"],
                MAXTIME=str(oc.get("maxTime", 3600)))
     t0 = time.perf_counter()
@@ -101,6 +104,8 @@ def main():
     if args.all:
         paths = sorted(glob.glob(os.path.join(BENCH_ROOT, "cases", "**", "*.json"),
                                   recursive=True))
+    if not paths:
+        ap.error("give at least one case file or --all")
     os.makedirs(args.results, exist_ok=True)
     out = []
     for path in paths:

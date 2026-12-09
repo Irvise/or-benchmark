@@ -154,6 +154,21 @@ which can corrupt the process for hex8/Grid meshes.
    midside ordering — and `/BRICK`, and imports `/GRNOD` node groups).
 4. Set `opencourant.equivalent_deck = true` and `case_file` to regenerate the
    deck with the case's BCs, or point at an existing deck.
-5. Run one case quickly (`python3 manta/run.py ... --reps 1`,
+5. Run `./tools/check.sh`; it validates the case JSON (mesh, library, decks,
+   boundary names, `case_file`) and runs the harness unit tests.
+6. Run one case quickly (`python3 manta/run.py ... --reps 1`,
    `python3 opencourant/run.py ...`, `python3 tools/compare.py ...`), then
    the full suite.
+
+## Self-checks
+
+`tools/check.sh` runs, without invoking a solver:
+
+* shell and Python syntax checks;
+* `tests/test_compare.py` — Kelvin shear convention, PK1→Cauchy, missing
+  stress tensors, non-positive `J`, cell-count mismatch;
+* `tests/test_make_deck.py` — flat ramp after `t_end`, BC/IMPDISP layout,
+  Ismstr, rejection of unsupported element sections and property mismatches;
+* `tests/test_rad2msh.py` — tet4/brick connectivity, tet10 midside ordering
+  and orientation;
+* `tests/test_cases.py` — every case's schema and references.

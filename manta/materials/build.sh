@@ -15,9 +15,9 @@ MFRONT="${MANTA_MFRONT:?set by lib/env.sh}"
 SRC="$HERE/src"
 OUT="$HERE/lib"
 WORK="$HERE/.build"
-LIB="$HERE/lib"
 mkdir -p "$OUT"
 rm -rf "$WORK"
+failed=0
 
 for f in "$SRC"/*.mfront; do
     name=$(basename "$f" .mfront)
@@ -26,10 +26,14 @@ for f in "$SRC"/*.mfront; do
     cp "$f" "$d/"
     sed -i 's/^@Interface *OpenRadioss;/@Interface generic;/' "$d/$name.mfront"
     ( cd "$d" && "$MFRONT" --obuild --interface=generic "$name.mfront" > build.log 2>&1 ) \
-        || { echo "FAILED: $name"; tail -5 "$d/build.log"; continue; }
+        || { echo "FAILED: $name"; tail -5 "$d/build.log"; failed=1; continue; }
     # MFront names the library after the behaviour's @Library (or libBehaviour)
     so=$(ls "$d"/src/*.so 2>/dev/null | head -1)
-    if [ -z "$so" ]; then echo "FAILED: $name (no library)"; continue; fi
+    if [ -z "$so" ]; then echo "FAILED: $name (no library)"; failed=1; continue; fi
     cp "$so" "$OUT/lib$name-generic.so"
     echo "built lib$name-generic.so"
 done
+if [ "$failed" -ne 0 ]; then
+    echo "one or more behaviours failed to build" >&2
+    exit 1
+fi

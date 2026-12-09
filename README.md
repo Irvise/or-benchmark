@@ -32,7 +32,9 @@ the comparison isolates the law + solver cost.
 ├── tools/
 │   ├── rad2msh.py          Radioss mesh -> Gmsh 2.2 (with node groups)
 │   ├── make_meshes.sh      regenerates meshes/ from the or_test decks
-│   └── compare.py          final-state comparison (trace, von Mises)
+│   ├── compare.py          final-state comparison (trace, von Mises)
+│   └── check.sh            fast self-checks (no solver run)
+├── tests/                  unit tests for the harness and case definitions
 ├── run_benchmark.py        runs everything and prints the summary table
 ├── docs/
 │   ├── METHODOLOGY.md      how cases are built and compared, and why
@@ -66,6 +68,16 @@ python3 manta/run.py cases/single-element/law44-shear.json --reps 1
 python3 opencourant/run.py cases/single-element/law44-shear.json
 python3 tools/compare.py results/oc/law44-shear/final.vtk results/law44-shear.npz
 ```
+
+Fast checks (no solver run) — run these after changing the harness or a case:
+
+```bash
+./tools/check.sh
+```
+
+It checks shell/Python syntax, runs the unit tests in `tests/` (comparator
+conventions, deck generation, mesh conversion, case-definition consistency) and
+validates that every case references existing meshes, libraries and decks.
 
 `run_benchmark.py` writes `results/summary.json` and prints a table with the
 Manta simulation time, the OpenCourant engine time, the **performance ratio**
@@ -139,6 +151,16 @@ impose a slightly larger displacement (see `RESULTS.md`).
 `"compare": true` is set only where both sides solve the same problem. For the
 small-strain structural dogbone the original deck already matches; for the
 single-element cases the equivalent deck is generated.
+
+## Failure handling
+
+* A failing Manta case is recorded as `{"status": "failed", "error": ...}`
+  and does not stop the remaining cases.
+* A failing OpenCourant deck generation or run is recorded the same way.
+* A comparison error (unreadable VTK, missing stress field, non-positive `J`)
+  is recorded per case instead of aborting the summary.
+* Cases that cannot run on one side are marked with
+  `"manta": {"skip": true, "skip_reason": ...}`; the other side still runs.
 
 ## Constraints and known issues
 

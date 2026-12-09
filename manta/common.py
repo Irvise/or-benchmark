@@ -76,9 +76,9 @@ def _mesh_parameters(case):
 def run_case(case):
     """Build and run the case once.
 
-    Returns ``(timings, stress)`` where ``timings`` holds the initialize and
-    simulation durations in seconds and ``stress`` is an ``(n_cells, 6)``
-    array of element-mean stress components (or ``None``).
+    Returns ``(timings, (stress, deformation_gradient))`` where ``timings``
+    holds the initialize and simulation durations in seconds and the two
+    arrays are element means (either may be ``None``).
     """
     domain = domain_name(case)
     material = case["material"]
@@ -132,6 +132,9 @@ def run_case(case):
 
 
 def _mean_per_cell(ps, domain, field_name):
+    # FieldDataStore stores each entity's values contiguously (entityOffset +
+    # valueStride * valueRank), so flattening yields cell-major blocks. This
+    # assumes a single quadrature, i.e. the same number of IPs per cell.
     field = ps.getStateManager().getIPField(
         domain, manta.TimeStepStage.endOfTimeStep, field_name)
     values = np.asarray(field.toNumPy(), dtype=float)

@@ -69,7 +69,12 @@ def build_summary(results_dir):
         if case.get("compare") and o.get("status") == "ok" \
                 and m.get("status") == "ok" and o.get("vtk") \
                 and os.path.exists(npz):
-            entry["agreement"] = compare.compare(o["vtk"], npz)
+            try:
+                entry["agreement"] = compare.compare(o["vtk"], npz)
+            except (OSError, ValueError, KeyError) as e:
+                # A single unreadable result must not discard the summary.
+                entry["agreement"] = {"status": "comparison-failed",
+                                      "error": f"{type(e).__name__}: {e}"}
         summary.append(entry)
 
     with open(os.path.join(results_dir, "summary.json"), "w") as f:

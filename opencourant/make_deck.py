@@ -130,10 +130,21 @@ def main():
     _, mesh_sections = parse_sections(mesh_src)
     _, mat_sections = parse_sections(mat_src)
 
+    # Sections copied verbatim. Only solid elements are supported: the
+    # benchmark compares solid MFront behaviours, and a partially copied mesh
+    # would produce an incomplete deck that fails much later in the starter.
+    supported = ("/NODE", "/PART", "/BRICK", "/TETRA4", "/TETRA10")
+    unsupported_elements = ("/SHELL", "/TRIA3", "/QUAD4", "/TRUSS", "/BEAM",
+                            "/SPRING", "/SPH", "/TYPE")
     keep = OrderedDict()
     for kw, lines in mesh_sections:
-        if kw.startswith(("/NODE", "/PART", "/BRICK")):
+        if kw.startswith(supported):
             keep[kw] = lines
+        elif kw.startswith(unsupported_elements):
+            raise SystemExit(
+                f"{mesh_src}: element section {kw.split('/')[1]} is not "
+                f"supported by the deck generator (solid elements only: "
+                f"BRICK/TETRA4/TETRA10)")
     for kw, lines in mat_sections:
         if kw.startswith("/MAT"):
             override = case.get("radioss", {}).get("mat_params")
@@ -164,9 +175,24 @@ def main():
         lines += ls
 
     # property: same as the source except for an explicit Ismstr, which the
-    # or_test documentation recommends for user laws
+    # or_test documentation recommends for user laws.
     ismstr = case.get("radioss", {}).get("ismstr", 1)
-    lines += ["/PROP/SOLID/1", "prop"]
+    prop_sections = [kw for kw, _ in mesh_sections if kw.startswith("/PROP/SOLID")]
+    if not prop_sections:
+        raise SystemExit(f"{mesh_src}: no /PROP/SOLID section to base the "
+                         f"property card on")
+    prop_parts = prop_sections[0].split("/")
+    prop_id = prop_parts[3] if len(prop_parts) > 3 else "1"
+    # /PART data: a title line followed by the numeric line "prop mat ..."
+    part_values = next(
+        ([int(x) for x in l.split()] for kw, ls in mesh_sections
+         if kw.startswith("/PART") for l in section_data(ls)
+         if all(re.fullmatch(r"-?\d+", x) for x in l.split())), None)
+    if part_values and str(part_values[0]) != prop_id:
+        raise SystemExit(
+            f"{mesh_src}: /PART references property {part_values[0]} but the "
+            f"source property card is /PROP/SOLID/{prop_id}")
+    lines += [f"/PROP/SOLID/{prop_id}", "prop"]
     lines.append("#   Isolid    Ismstr")
     lines.append(f"{0:>10d}{ismstr:>10d}")
     lines.append(f"{0:>10d}{0:>10d}{0:>10d}")
@@ -219,10 +245,12 @@ def main():
     with open(starter, "w") as f:
         f.write("\n".join(lines) + "\n")
 
-    # engine deck: same time span and integration settings as the source
-    engine_src = os.path.join(oc["source_dir"], oc["engine"])
+    # engine deck: fixed integration settings (see docs/METHODOLOGY.md). The
+    # source engine deck is deliberately not reused, so every generated case
+    # runs with the same output frequency and time-step control.
     # Run slightly past the ramp end so that the last animation frame sees the
-    # fully loaded state (the FUNCT holds its last value beyond t_end).
+    # fully loaded state; the FUNCT's third point keeps the load constant there
+    # (Radioss extrapolates a two-point curve linearly).
     out = ["#RADIOSS ENGINE", "/TITLE", f"{root} manta-equivalent", "/VERS/110",
            "/TFILE", "1.0E-4", "/PRINT/100", f"/RUN/{root}/1",
            f"{1.05 * t_end:>20.6f}",
