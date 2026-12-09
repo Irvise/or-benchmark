@@ -3,6 +3,7 @@ manta/materials/lib/
 manta/materials/.build/
 meshes/
 results/
+results-slow/
 *.so
 targets.lst
 __pycache__/

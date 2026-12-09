@@ -149,7 +149,7 @@ which can corrupt the process for hex8/Grid meshes.
 
 ## Adding a case
 
-1. Put the behaviour in `manta/materials/src/` and run `materials/build.sh`.
+1. Put the behaviour in `manta/materials/src/` and run `manta/materials/build.sh`.
 2. Add a case JSON under `cases/`.
 3. For a mesh from an or_test deck, convert it with
    `tools/rad2msh.py <starter> <starter-or-groups> meshes/<name>.msh`

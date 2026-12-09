@@ -13,19 +13,18 @@ the comparison isolates the law + solver cost.
 
 ```
 ├── lib/env.sh              shared environment (Manta + or_test + TFEL + solver)
-├── activate.sh             (in the parent Manta workspace) runtime environment
-├── materials/
-│   ├── src/*.mfront        behaviour sources (@Interface generic)
-│   ├── build.sh            compiles them with Manta's TFEL into lib/
-│   └── lib/                generated shared libraries (git-ignored)
 ├── cases/
-│   ├── single-element/     homogeneous-deformation law benchmarks (incl. extreme finite strain)
+│   ├── single-element/     homogeneous-deformation law benchmarks
 │   ├── dogbone/            structural benchmarks (10 224 tet4/tet10)
 │   └── crystal/            finite-strain single-crystal bar (Manta limitation)
 ├── manta/                  Manta side
 │   ├── common.py           case model building + metric extraction
 │   ├── _runner.py          one case per process (see "Constraints" below)
-│   └── run.py              orchestrator (repetitions, medians, results JSON)
+│   ├── run.py              orchestrator (repetitions, medians, results JSON)
+│   └── materials/
+│       ├── src/*.mfront    behaviour sources (@Interface generic)
+│       ├── build.sh        compiles them with Manta's TFEL into lib/
+│       └── lib/            generated shared libraries (git-ignored)
 ├── opencourant/
 │   ├── make_deck.py        generates Radioss decks with the same BCs as Manta
 │   └── run.py              runs the decks through or_test's run_test.sh
@@ -56,7 +55,7 @@ the comparison isolates the law + solver cost.
 ```bash
 # build the behaviours (generic interface, for Manta)
 . lib/env.sh
-./materials/build.sh
+./manta/materials/build.sh
 
 # regenerated meshes (only needed for the dogbone cases)
 ./tools/make_meshes.sh
@@ -97,7 +96,7 @@ A case is a JSON file; one file drives both codes:
   "name": "law44-shear",
   "mesh": {"type": "grid", "numberOfElements": [1,1,1], "lengths": [10,10,10]},
   "material": {
-    "library": "materials/lib/libCowperSymondsPlasticity-generic.so",
+    "library": "manta/materials/lib/libCowperSymondsPlasticity-generic.so",
     "behavior": "CowperSymondsPlasticity",
     "properties": {},
     "options": {}
@@ -126,6 +125,11 @@ A case is a JSON file; one file drives both codes:
   piecewise-linear (e.g. cyclic) curve.
 * Cases with `"tier": "slow"` are skipped by `--all` unless `--slow` is given
   (explicit case paths always run).
+* Optional `solver` / `linearSolver` blocks are passed to
+  `manta.Model('ImplicitMechanics', ...)` (`nonlinearSolver` /
+  `linearSolver`), e.g.
+  `{"Newton": {"maximumNumberOfIterations": 25}}`. See
+  `docs/PERFORMANCE.md` for the options that were measured.
 * `post.field` is the Manta integration-point field to compare. For
   finite-strain behaviours use `FirstPiolaKirchhoffStress` together with
   `"deformationGradient": true`; `tools/compare.py` converts it to Cauchy
@@ -151,7 +155,7 @@ The ramp is chosen slow compared with the wave transit time so that the
 explicit run is quasi-static (e.g. 0.2 mm over 20 ms on a 10 mm element), and
 it is given a flat segment after the end of the ramp: Radioss extrapolates a
 two-point `FUNCT` linearly, so a frame written after `t_end` would otherwise
-impose a slightly larger displacement (see `RESULTS.md`).
+impose a slightly larger displacement (see `docs/FINDINGS.md` section F).
 
 ### Comparison is restricted to comparable cases
 
@@ -242,7 +246,7 @@ These were found while building the suite and are relevant when extending it:
 ## Provenance and license
 
 The benchmark scripts in this repository are released under the MIT license.
-The MFront behaviour sources in `materials/src/` come from the TFEL gallery and
+The MFront behaviour sources in `manta/materials/src/` come from the TFEL gallery and
 the `or_test` MFront/OpenRadioss test suite and keep their original licenses
 (TFEL is GPL-compatible; see the upstream files). The Radioss decks are read
 from an `or_test` checkout at run time; the generated decks, meshes and stress
