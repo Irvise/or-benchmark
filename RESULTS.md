@@ -36,7 +36,7 @@ kinematically determined, homogeneous boundary-value problem.
 | ortho-elastic | 1 hex8, orthotropic shear | 0.027 | 1.85 | 0.01x (−99 %) | 5.23 |
 | extreme-s200 | 1 hex8, γ = 0.6 shear | 0.100 | 0.10 | 1.00x (−0 %) | 3.48 |
 | extreme-x300 | 1 hex8, λ = 4 + shear | 0.577 | 0.10 | 5.77x (+477 %) | 3.32 |
-| dogbone-tet4 | 10 224 tet4, Cowper-Symonds | 9.22 | 1.97 | 4.68x (+368 %) | 5.56 |
+| dogbone-tet4 | 10 224 tet4, Cowper-Symonds | 5.14 | 1.98 | 2.60x (+160 %) | 5.74 |
 | dogbone-tet10 | 10 224 tet10 | not solvable | 7.54 | – | – |
 | crystal-bar-ax001 | 1080 hex8, crystal | not solvable | – | – | – |
 | dogbone-tet4-csrk | 10 224 tet4, Cowper-Symonds (rk) | 234.0 | 0.98 | 239x | 4.20 |
@@ -95,7 +95,13 @@ output is converted to Cauchy (`σ = P Fᵀ/J`).
   increment, each re-integrating the RK law, while OpenCourant calls it once
   per explicit cycle with no Newton. `defaultTangentOperator` (Elastic,
   Secant, Consistent) makes no difference.
-* **Structural case** (`dogbone-tet4`): ~13 Newton iterations per increment,
+* **Structural case** (`dogbone-tet4`): the increment count was the only
+  effective setup lever. The original 20 increments were over-resolved: 10
+  increments (adopted) halve the time to 5.1 s with a final stress within
+  0.04 % (median) of the 20-increment run and the same 0.26 % agreement with
+  OpenCourant. SuperLU is slower than MUMPS (11.4 s), raising the Newton
+  iteration cap or disabling sub-stepping changes nothing, and a looser
+  tolerance gains ~6 %. Beyond that, ~13 Newton iterations per increment,
   each with an assembly and a MUMPS factorization of 7 110 dofs (the elastic
   variant, one solve per increment, takes 1.7 s of the 9 s). `OMP_NUM_THREADS`
   gives no speedup (MUMPS is built without OpenMP/ScaLAPACK); an iterative
